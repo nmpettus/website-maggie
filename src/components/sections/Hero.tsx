@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BookOpen, MessageCircle, ArrowRight, Loader2, Compass, Sparkles, Wand2, Crown } from "lucide-react";
+import { BookOpen, MessageCircle, ArrowRight, Loader2, Compass, Sparkles, Wand2, Crown, Waypoints } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -26,7 +26,7 @@ const Hero = () => {
   const [bannerPaused, setBannerPaused] = useState(false);
   useEffect(() => {
     if (bannerPaused) return;
-    const id = window.setInterval(() => setBannerIndex((i) => (i + 1) % 4), 6000);
+    const id = window.setInterval(() => setBannerIndex((i) => (i + 1) % 5), 6000);
     return () => window.clearInterval(id);
   }, [bannerPaused]);
 
@@ -203,23 +203,58 @@ const Hero = () => {
             </span>
           </div>
         </a>
+        {/* New game banner: Maggie's Sacred Labyrinth */}
+        <a
+          href="https://maggie-s-sacred-labyrinth.ai.studio"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-hidden={bannerIndex !== 4}
+          tabIndex={bannerIndex !== 4 ? -1 : undefined}
+          className={`group relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary via-rose to-gold p-[2px] shadow-book transition-transform duration-300 hover:-translate-y-0.5 animate-fade-in ${bannerIndex === 4 ? "flex" : "hidden"}`}
+        >
+          <div className="relative flex w-full items-center gap-3 overflow-hidden rounded-2xl bg-card px-4 py-2.5 sm:gap-4 sm:px-5">
+            <div
+              className="pointer-events-none absolute -right-10 -top-10 h-24 w-24 rounded-full bg-primary/25 blur-2xl"
+              aria-hidden="true"
+            />
+            <div className="relative flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-gold to-primary text-background shadow-elegant">
+              <Waypoints className="h-5 w-5" />
+            </div>
+            <div className="relative flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
+              <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-gold px-2 py-0.5">
+                <Sparkles className="h-3 w-3 animate-sparkle text-background motion-reduce:animate-none" />
+                <span className="text-[10px] font-bold uppercase tracking-widest text-background">
+                  New Game!
+                </span>
+              </span>
+              <span className="truncate font-display text-sm font-bold text-foreground sm:text-base">
+                Maggie's Sacred Labyrinth — Guide 3D Maggie through Biblical mazes!
+              </span>
+            </div>
+            <span className="relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-gradient-to-r from-gold via-primary to-rose px-3 py-1.5 text-xs font-bold text-background shadow-elegant transition-transform duration-200 group-hover:scale-105 motion-reduce:transition-none sm:px-4 sm:text-sm">
+              Play Now
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1 motion-reduce:transition-none" />
+            </span>
+          </div>
+        </a>
         <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
           <span className="px-1 text-[10px] font-bold uppercase tracking-widest text-indigo-200/60 font-body">
             Play &amp; read now
           </span>
           {[
-            { name: "Pilgrim's Progress", href: "https://booksbymaggie.com/pilgrim", Icon: Compass, glow: "from-gold to-rose", ring: "ring-gold/70", tint: "bg-gold/15" },
-            { name: "Wonderland", href: "https://booksbymaggie.com/wonderland", Icon: Wand2, glow: "from-primary to-gold", ring: "ring-primary/70", tint: "bg-primary/15" },
-            { name: "Princess and the Goblin", href: "https://booksbymaggie.com/princess", Icon: Crown, glow: "from-secondary to-gold", ring: "ring-secondary/70", tint: "bg-secondary/15" },
-            { name: "God's Love for Little Hearts", href: "https://a.co/d/04VDSUkx", Icon: BookOpen, glow: "from-rose to-gold", ring: "ring-rose/70", tint: "bg-rose/15" },
-          ].map((item, i) => (
+            { name: "Pilgrim's Progress", href: "https://booksbymaggie.com/pilgrim", Icon: Compass, glow: "from-gold to-rose", ring: "ring-gold/70", tint: "bg-gold/15", banner: 0 },
+            { name: "Wonderland", href: "https://booksbymaggie.com/wonderland", Icon: Wand2, glow: "from-primary to-gold", ring: "ring-primary/70", tint: "bg-primary/15", banner: 2 },
+            { name: "Princess and the Goblin", href: "https://booksbymaggie.com/princess", Icon: Crown, glow: "from-secondary to-gold", ring: "ring-secondary/70", tint: "bg-secondary/15", banner: 3 },
+            { name: "God's Love for Little Hearts", href: "https://a.co/d/04VDSUkx", Icon: BookOpen, glow: "from-rose to-gold", ring: "ring-rose/70", tint: "bg-rose/15", banner: 1 },
+            { name: "Sacred Labyrinth", href: "https://maggie-s-sacred-labyrinth.ai.studio", Icon: Waypoints, glow: "from-gold to-primary", ring: "ring-gold/70", tint: "bg-gold/15", banner: 4 },
+          ].map((item) => (
             <a
               key={item.name}
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
               className={`group inline-flex items-center gap-2 rounded-full border px-3 py-1.5 transition-all duration-200 hover:-translate-y-0.5 motion-reduce:hover:translate-y-0 ${
-                bannerIndex === i
+                bannerIndex === item.banner
                   ? `border-white/25 ${item.tint} ring-2 ${item.ring}`
                   : "border-white/12 bg-white/5 hover:bg-white/10"
               }`}
