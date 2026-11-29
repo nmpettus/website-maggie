@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { BookOpen, MessageCircle, ArrowRight, Loader2, Compass, Sparkles, Wand2, Crown, Waypoints } from "lucide-react";
+import { BookOpen, MessageCircle, ArrowRight, Loader2, Compass, Sparkles, Wand2, Crown, Waypoints, Sprout } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useAuth } from "@/hooks/useAuth";
 import { useSubscription } from "@/hooks/useSubscription";
@@ -247,6 +247,7 @@ const Hero = () => {
             { name: "Princess and the Goblin", href: "https://booksbymaggie.com/princess", Icon: Crown, glow: "from-secondary to-gold", ring: "ring-secondary/70", tint: "bg-secondary/15", banner: 3 },
             { name: "God's Love for Little Hearts", href: "https://a.co/d/04VDSUkx", Icon: BookOpen, glow: "from-rose to-gold", ring: "ring-rose/70", tint: "bg-rose/15", banner: 1 },
             { name: "Sacred Labyrinth", href: "https://maggie-s-sacred-labyrinth.ai.studio", Icon: Waypoints, glow: "from-gold to-primary", ring: "ring-gold/70", tint: "bg-gold/15", banner: 4 },
+            { name: "Word Meadow", href: "https://booksbymaggie.com/word", Icon: Sprout, glow: "from-primary to-rose", ring: "ring-primary/70", tint: "bg-primary/15", banner: -1 },
           ].map((item) => (
             <a
               key={item.name}
