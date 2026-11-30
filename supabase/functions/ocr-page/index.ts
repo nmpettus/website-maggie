@@ -28,21 +28,33 @@ Deno.serve(async (req) => {
       url = `data:${mimeType || 'image/png'};base64,${imageBase64}`;
     } else {
       let bytes: Uint8Array | null = null;
-      let type = mimeType || 'image/png';
-      const imgRes = await fetch(imageUrl).catch(() => null);
-      if (imgRes && imgRes.ok) {
-        type = (imgRes.headers.get('content-type') || type).split(';')[0];
-        bytes = new Uint8Array(await imgRes.arrayBuffer());
-      } else {
-        // Signed links expire; fall back to reading the file straight from storage.
-        const m = String(imageUrl).match(/\/storage\/v1\/object\/(?:sign|public|authenticated)\/([^/]+)\/([^?]+)/);
-        if (m) {
-          const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
-          const { data: blob } = await admin.storage.from(m[1]).download(decodeURIComponent(m[2]));
-          if (blob) {
-            type = blob.type || type;
-            bytes = new Uint8Array(await blob.arrayBuffer());
+      let type = mimeType || 'image/jpeg';
+      const MAX_BYTES = 4 * 1024 * 1024;
+      // Large page images run the function out of memory, so ask storage for a
+      // smaller copy first (plenty for reading text), then fall back carefully.
+      const m = String(imageUrl).match(/\/storage\/v1\/(?:object|render\/image)\/(?:sign|public|authenticated)\/([^/]+)\/([^?]+)/);
+      if (m) {
+        const admin = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!);
+        const path = decodeURIComponent(m[2]);
+        const { data: small } = await admin.storage.from(m[1]).download(path, {
+          transform: { width: 1400, quality: 70, resize: 'contain' },
+        }).catch(() => ({ data: null }));
+        if (small && small.size <= MAX_BYTES) {
+          type = small.type || 'image/webp';
+          bytes = new Uint8Array(await small.arrayBuffer());
+        }
+      }
+      if (!bytes) {
+        const imgRes = await fetch(imageUrl).catch(() => null);
+        const len = Number(imgRes?.headers.get('content-length') || 0);
+        if (imgRes && imgRes.ok && (!len || len <= MAX_BYTES)) {
+          const buf = new Uint8Array(await imgRes.arrayBuffer());
+          if (buf.byteLength <= MAX_BYTES) {
+            type = (imgRes.headers.get('content-type') || type).split(';')[0];
+            bytes = buf;
           }
+        } else {
+          await imgRes?.body?.cancel().catch(() => {});
         }
       }
       if (!bytes) {
