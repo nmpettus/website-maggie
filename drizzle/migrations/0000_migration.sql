@@ -1,0 +1,1 @@
+UPDATE public.books SET cover_image_url = 'gn/001.png' WHERE slug = 'gn';
