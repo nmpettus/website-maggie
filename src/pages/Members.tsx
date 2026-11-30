@@ -23,6 +23,7 @@ const AMAZON_PAPERBACK_LINKS: Record<string, string> = {
   "maggie-s-ai-adventures-book-2-8-75-x-8-75-in": "https://a.co/d/058bbbN3",
   who: "https://a.co/d/0fhNMHVL",
   gllh: "https://a.co/d/04VDSUkx",
+  gnlh: "https://a.co/d/00ekXLx8",
 };
 import { toast } from "sonner";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";

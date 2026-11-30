@@ -447,6 +447,18 @@ export const booksData: BookData[] = [
     samplePages: []
   },
   {
+    id: "gnlh",
+    coverImage: "/images/gnlh-cover.jpg",
+    title: "Good News for Little Hearts: Jesus Loves You! A First Gospel Story for Kids",
+    languages: ["English"],
+    description: "Good News for Little Hearts: Jesus Loves You! is an illustrated Christian picture book for ages 3–5 to share with a grown-up. Two playful activities invite children to point to pictures and find a gift, while conversation prompts and Bible references help parents know what to say and what to read next. Share it at bedtime, at Sunday school, or when your child has a question about Jesus. It gives you a gentle place to start and a message your child can come back to: God loves you, even when you get it wrong.",
+    reviewCount: 0,
+    amazonLink: "https://a.co/d/00ekXLx8",
+    kindleLink: "",
+    isNew: true,
+    samplePages: []
+  },
+  {
     id: "gllh",
     coverImage: "/images/gllh-cover.jpg",
     title: "God's Love for Little Hearts: as told by Maggie",
