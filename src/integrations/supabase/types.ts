@@ -23,6 +23,7 @@ export type Database = {
           narration_text: string | null
           page_number: number
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           created_at?: string
@@ -65,6 +66,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           content_type?: string
           cover_image_url?: string | null
@@ -108,6 +110,7 @@ export type Database = {
           source_ref: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string | null
           delta: number
@@ -138,6 +141,7 @@ export type Database = {
           id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -165,6 +169,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           created_at?: string
@@ -206,6 +211,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents: number
           created_at?: string | null
@@ -252,6 +258,7 @@ export type Database = {
           updated_at: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean | null
           created_at?: string | null
@@ -291,6 +298,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           book_id: string
           created_at?: string | null
@@ -320,6 +328,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -340,7 +349,7 @@ export type Database = {
     }
     Functions: {
       admin_list_members: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           cancel_at_period_end: boolean
           created_at: string
@@ -393,7 +402,7 @@ export type Database = {
       }
       plan_monthly_credits: { Args: { _price_id: string }; Returns: number }
       spend_credits: { Args: { _book_id: string }; Returns: Json }
-      trial_credits: { Args: never; Returns: number }
+      trial_credits: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
       app_role: "admin" | "user"
