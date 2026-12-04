@@ -1,5 +1,4 @@
 import { lazy, Suspense } from "react";
-import WriteToMaggiePage from "./pages/WriteToMaggiePage";
 import { Toaster } from "@/components/ui/sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HashRouter, Routes, Route } from "react-router-dom";
@@ -129,7 +128,6 @@ const App = () => (
         <Route path="/books/easter" element={<EasterBook />} />
         <Route path="/books/independence-day" element={<IndependenceDayBook />} />
         <Route path="/about" element={<About />} />
-        <Route path="/write-to-maggie" element={<WriteToMaggiePage />} />
         <Route path="/online-library" element={<OnlineLibrary />} />
         <Route path="/resources/bible-verses-gods-love" element={<BibleVersesGodsLove />} />
         <Route path="/matteo" element={<Matteo />} />

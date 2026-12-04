@@ -1,12 +1,16 @@
 import React from "react";
 import Navigation from "@/components/Navigation";
-import Hero3D from "@/components/home/Hero3D";
-import AnnouncementBar from "@/components/home/AnnouncementBar";
-import BookLibrary from "@/components/home/BookLibrary";
-import Characters from "@/components/home/Characters";
-import FreeZone from "@/components/home/FreeZone";
+import Hero from "@/components/sections/Hero";
+import MeetMaggie from "@/components/sections/MeetMaggie";
+import Books from "@/components/sections/Books";
+import Videos from "@/components/sections/Videos";
 import Activities from "@/components/sections/Activities";
+import WriteToMaggie from "@/components/sections/WriteToMaggie";
+import Games from "@/components/sections/Games";
+import GiveAway from "@/components/sections/GiveAway";
+import Projects from "@/components/sections/Projects";
 import NewsLetter from "@/components/sections/NewsLetter";
+import Contact from "@/components/sections/Contact";
 import Footer from "@/components/sections/Footer";
 import BackToTopButton from "@/components/BackToTopButton";
 
@@ -36,16 +40,20 @@ const Index = () => {
 
   return (
     <>
-      <AnnouncementBar />
       <Navigation />
-      <Hero3D />
-      <BookLibrary />
-      <Characters />
-      <FreeZone />
+      <Hero />
+      <Books />
+      <MeetMaggie />
+      <Videos />
       <Activities />
+      <WriteToMaggie />
+      <Games />
+      <GiveAway />
+      <Projects />
       <NewsLetter />
+      <Contact />
       <Footer />
-
+      
       <BackToTopButton />
     </>
   );

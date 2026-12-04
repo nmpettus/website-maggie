@@ -9,56 +9,56 @@
      Deep navy, indigo, and soft silver type
      ============================================ */
   :root {
-    --background: 40 100% 99%;
-    --foreground: 217 33% 17%;
+    --background: 240 33% 5%;
+    --foreground: 240 10% 98%;
 
-    --card: 0 0% 100%;
-    --card-foreground: 217 33% 17%;
+    --card: 240 25% 13%;
+    --card-foreground: 240 10% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 217 33% 17%;
+    --popover: 240 25% 13%;
+    --popover-foreground: 240 10% 98%;
 
-    --primary: 199 89% 40%;
+    --primary: 239 84% 67%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 204 94% 94%;
-    --secondary-foreground: 217 33% 17%;
+    --secondary: 239 45% 25%;
+    --secondary-foreground: 0 0% 100%;
 
-    --accent: 43 96% 56%;
-    --accent-foreground: 217 33% 17%;
+    --accent: 239 84% 67%;
+    --accent-foreground: 0 0% 100%;
 
-    --muted: 204 60% 96%;
-    --muted-foreground: 215 20% 35%;
+    --muted: 240 25% 15%;
+    --muted-foreground: 240 10% 70%;
 
     --destructive: 0 60% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 204 40% 86%;
-    --input: 204 40% 86%;
-    --ring: 199 89% 40%;
+    --border: 240 20% 20%;
+    --input: 240 20% 20%;
+    --ring: 239 84% 67%;
 
     --radius: 0.75rem;
 
-    --cream: 40 100% 98%;
-    --sage: 142 45% 45%;
-    --sage-light: 142 50% 92%;
-    --sage-dark: 142 45% 30%;
-    --rose: 350 80% 65%;
-    --rose-light: 350 90% 95%;
-    --gold: 43 96% 56%;
-    --gold-light: 45 100% 92%;
-    --lavender: 260 70% 94%;
-    --sky: 204 94% 94%;
-    --charcoal: 217 33% 17%;
+    --cream: 240 33% 8%;
+    --sage: 239 45% 25%;
+    --sage-light: 240 25% 18%;
+    --sage-dark: 240 30% 12%;
+    --rose: 339 55% 60%;
+    --rose-light: 339 30% 18%;
+    --gold: 45 70% 55%;
+    --gold-light: 45 30% 18%;
+    --lavender: 240 20% 18%;
+    --sky: 240 25% 16%;
+    --charcoal: 240 10% 98%;
 
     /* Indigo gradient backgrounds */
-    --gradient-page: linear-gradient(180deg, hsl(40 100% 99%) 0%, hsl(204 94% 97%) 100%);
-    --gradient-primary: linear-gradient(135deg, hsl(43 96% 56%), hsl(30 95% 60%));
+    --gradient-page: linear-gradient(180deg, hsl(240 33% 5%) 0%, hsl(240 33% 6%) 50%, hsl(240 30% 8%) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(239 84% 67%), hsl(239 45% 25%));
     --gradient-accent: linear-gradient(135deg, hsl(239 45% 25%), hsl(239 84% 67%));
     --gradient-sunset: linear-gradient(135deg, hsl(240 25% 18%) 0%, hsl(239 45% 25%) 35%, hsl(239 84% 67%) 70%, hsl(260 60% 60%) 100%);
 
-    --font-heading: 'Fredoka', 'Baloo 2', system-ui, sans-serif;
-    --font-body: 'Nunito', system-ui, sans-serif;
+    --font-heading: 'Lora', Georgia, serif;
+    --font-body: 'Nunito Sans', system-ui, sans-serif;
   }
 
 
@@ -92,9 +92,6 @@
     font-family: var(--font-body);
   }
   
-  .book-tilt { transform-style: preserve-3d; transition: transform .35s ease, box-shadow .35s ease; }
-  .book-tilt:hover { transform: perspective(900px) rotateY(-14deg) rotateX(4deg) translateY(-6px); box-shadow: 18px 22px 40px -18px hsl(var(--foreground) / .45); }
-  @media (prefers-reduced-motion: reduce) { .book-tilt:hover { transform: none; } }
   /* Decorative utilities */
   .bg-cream {
     background-color: hsl(var(--cream));
