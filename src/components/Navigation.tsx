@@ -21,13 +21,12 @@ import {
 } from "@/components/ui/dialog";
 
 const NAV_LINKS = [
-  { id: 'home', label: 'Home', isRoute: false },
-  { id: 'about', label: 'About', isRoute: true, route: '/about' },
-  
-  { id: 'online-library', label: 'Free Stories', isRoute: true, route: '/online-library' },
+  { id: 'books', label: 'Books', isRoute: false },
+  { id: 'games', label: 'Free Games', isRoute: false },
+  { id: 'online-library', label: 'Read Free', isRoute: true, route: '/online-library' },
+  { id: 'activities', label: 'Coloring Pages', isRoute: false },
   { id: 'videos', label: 'Videos', isRoute: true, route: '/videos' },
-  { id: 'activities', label: 'Activities', isRoute: false },
-  { id: 'games', label: 'Games', isRoute: false },
+  { id: 'about', label: 'About', isRoute: true, route: '/about' },
   { id: 'reading-club', label: "Maggie's Clubhouse", isRoute: true, route: '/join' },
 ];
 

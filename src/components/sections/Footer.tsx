@@ -100,9 +100,9 @@ const Footer = () => {
               <li><a href="#maggie" onClick={(e) => handleNavClick(e, 'maggie')} className="text-background/60 hover:text-background transition-colors text-sm">Meet Maggie</a></li>
               <li><Link to="/videos" className="text-background/60 hover:text-background transition-colors text-sm">Videos</Link></li>
               <li><a href="#activities" onClick={(e) => handleNavClick(e, 'activities')} className="text-background/60 hover:text-background transition-colors text-sm">Activities</a></li>
-              <li><a href="#games" onClick={(e) => handleNavClick(e, 'games')} className="text-background/60 hover:text-background transition-colors text-sm">Games</a></li>
+              <li><a href="#games" onClick={(e) => handleNavClick(e, 'games')} className="text-background/60 hover:text-background transition-colors text-sm">Free Games</a></li>
               <li><a href="#newsletter" onClick={(e) => handleNavClick(e, 'newsletter')} className="text-background/60 hover:text-background transition-colors text-sm">Newsletter</a></li>
-              <li><a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="text-background/60 hover:text-background transition-colors text-sm">Contact</a></li>
+              <li><Link to="/write-to-maggie" className="text-background/60 hover:text-background transition-colors text-sm">Write to Maggie & Contact</Link></li>
             </ul>
           </div>
           
