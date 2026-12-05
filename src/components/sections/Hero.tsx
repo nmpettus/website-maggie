@@ -25,10 +25,9 @@ export default function Hero() {
    const media=window.matchMedia('(prefers-reduced-motion: reduce)');
    const update=()=>setReduced(media.matches); update(); media.addEventListener('change',update);
    try { const canvas=document.createElement('canvas'); const gl=canvas.getContext('webgl2')||canvas.getContext('webgl'); setSupported(Boolean(gl)); gl?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {setSupported(false);}
-   try {setFinished(sessionStorage.getItem('maggie-opening-seen')==='yes');}catch{}
    return ()=>media.removeEventListener('change',update);
  },[]);
- const complete=useCallback(()=>{setFinished(true);try{sessionStorage.setItem('maggie-opening-seen','yes');}catch{}},[]);
+ const complete=useCallback(()=>setFinished(true),[]);
  const onReady=useCallback(()=>setReady(true),[]);
  useEffect(()=>{if(!ready||finished||reduced)return;const timer=setTimeout(complete,OPENING_SECONDS*1000);return ()=>clearTimeout(timer);},[ready,finished,reduced,replay,complete]);
  return <section id="home" className="storybook-hero relative overflow-hidden">
