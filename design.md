@@ -1,6 +1,6 @@
 # Books by Maggie — Storybook Redesign Rulebook
 
-Status: proposed direction; no website appearance or functionality has been changed. Confirm the visual world and opening experience before implementation.
+Status: Norman selected Enchanted pop-up storybook with a Big playful entrance. Implementation awaits approval of the plan; no website appearance or functionality has been changed.
 
 ## 1. Color palette
 
@@ -36,7 +36,7 @@ Define colors, shadows and gradients centrally as semantic theme tokens. Honey w
 
 An enchanted pop-up storybook, using actual cover artwork as dimensional books. Keep the scene full-width and integrated into the opening rather than confined to a decorative preview card. Books remain the primary destination; free reading is the secondary action. Buttons stay usable while the 3D scene loads.
 
-Alternative directions awaiting selection: a sunlit garden adventure or a magical paper-stage theater. Opening intensity also awaits selection.
+Selected opening: a short, skippable entrance with page turns and character reveals, followed by easy-to-find book buttons. Keep navigation and book actions available throughout; offer replay without forcing returning visitors to watch again. Use existing character artwork as dimensional paper cutouts rather than inventing replacement mascots.
 
 ## 5. Cleaner website structure
 
