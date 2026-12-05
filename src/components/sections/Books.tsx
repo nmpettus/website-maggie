@@ -1,6 +1,5 @@
 import React, { useState } from "react";
 import BookCard from "@/components/books/BookCard";
-import BookGiveaway from "@/components/books/BookGiveaway";
 import ImageViewer from "@/components/books/ImageViewer";
 import BookSampleViewer from "@/components/books/BookSampleViewer";
 import ReviewsModal, { Review } from "@/components/ReviewsModal";
@@ -153,8 +152,7 @@ const Books = ({ featured = false }: { featured?: boolean }) => {
           />
         )}
         
-        {/* Book Giveaway section */}
-        {featured ? <div className="text-center mt-10"><Button asChild variant="storybook" size="lg"><Link to="/books">Explore the whole bookshelf <ArrowRight /></Link></Button></div> : <BookGiveaway />}
+        {featured && <div className="text-center mt-10"><Button asChild variant="storybook" size="lg"><Link to="/books">Explore the whole bookshelf <ArrowRight /></Link></Button></div>}
       </div>
     </section>
   );
