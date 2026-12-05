@@ -59,7 +59,7 @@ export default function Join() {
                 <div className="flex-1">
                   <p className="text-base font-semibold">You're not signed in</p>
                   <p className="text-base text-foreground font-semibold mb-3">
-                    Sign in or create a free account first — we'll bring you right back to start your trial.
+                    Sign in or create a free account first — then choose your Clubhouse membership.
                   </p>
                   <Button size="sm" onClick={() => navigate("/auth")}>Sign in to continue</Button>
                 </div>

@@ -50,8 +50,6 @@ const OnlineLibrary = () => {
       <section className="pt-32 pb-16 relative overflow-hidden">
         {/* Decorative background */}
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-accent/5 to-secondary/10 pointer-events-none" />
-        <div className="absolute top-20 left-10 w-32 h-32 bg-primary/10 rounded-full blur-3xl animate-pulse" />
-        <div className="absolute bottom-10 right-10 w-40 h-40 bg-accent/10 rounded-full blur-3xl animate-pulse delay-1000" />
 
         <div className="container mx-auto px-6 text-center relative z-10">
           <div className="flex items-center justify-center gap-3 mb-4">
@@ -125,13 +123,11 @@ const OnlineLibrary = () => {
                     </p>
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-1">
-                        {[...Array(5)].map((_, i) => (
-                          <Star key={i} className="w-3 h-3 fill-primary text-primary" />
-                        ))}
+                        <BookOpen className="w-4 h-4 text-primary" />
                       </div>
                       <div className="flex items-center gap-1 text-xs text-muted-foreground">
                         <Heart className="w-3 h-3 text-primary" />
-                        <span>{book.reviewCount} reviews</span>
+                        <span>Free story</span>
                       </div>
                     </div>
                   </CardContent>

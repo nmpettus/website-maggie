@@ -115,35 +115,36 @@ const Newsletter = () => {
   }
 
   return (
-    <section id="newsletter" className="py-24 bg-primary scroll-mt-28">
+    <section id="newsletter" className="py-16 bg-sky/35 scroll-mt-28">
       <div className="container mx-auto px-6">
         <div className="max-w-2xl mx-auto text-center">
           {/* Icon */}
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-primary-foreground/10 mb-6">
-            <Palette className="w-8 h-8 text-primary-foreground" />
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-background mb-6">
+            <Palette className="w-8 h-8 text-foreground" />
           </div>
           
-          <h2 className="text-3xl md:text-4xl font-display font-bold text-primary-foreground mb-4">
+          <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
             Get Maggie's Free Coloring Pages
           </h2>
-          <p className="text-lg text-primary-foreground/80 mb-8">
+          <p className="text-lg text-muted-foreground mb-8">
             Join Maggie's family list and download a free set of Bible story coloring pages. We'll also let you know when Maggie has a new book.
           </p>
 
           {unlocked ? (
             <div className="max-w-md mx-auto space-y-3">
-              <Button asChild size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground font-bold rounded-lg px-8">
+              <Button asChild size="lg" className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-bold rounded-lg px-8">
                 <a href="/activities/coloring-pages.pdf" target="_blank" rel="noopener noreferrer" download>
                   <Download className="w-5 h-5 mr-2" />
                   Download Coloring Pages
                 </a>
               </Button>
-              <p className="text-sm text-primary-foreground/70">Print as many as you like. Happy coloring!</p>
+              <p className="text-sm text-muted-foreground">Print as many as you like. Happy coloring!</p>
             </div>
           ) : (
           <form className="max-w-md mx-auto" onSubmit={handleSubscribe}>
             <div className="flex flex-col sm:flex-row gap-3">
               <Input
+                aria-label="Email address"
                 type="email"
                 placeholder="Enter your email"
                 className="flex-grow px-4 py-3 rounded-lg text-foreground bg-background border-0 focus:ring-2 focus:ring-accent"
@@ -153,13 +154,13 @@ const Newsletter = () => {
               />
               <Button
                 type="submit"
-                className="bg-accent hover:bg-accent/90 text-accent-foreground font-medium rounded-lg px-6"
+                className="bg-secondary hover:bg-secondary/90 text-secondary-foreground font-medium rounded-lg px-6"
                 disabled={isSubmitting}
               >
                 {isSubmitting ? "Sending..." : "Get Free Pages"}
               </Button>
             </div>
-            <p className="text-sm mt-4 text-primary-foreground/60">
+            <p className="text-sm mt-4 text-muted-foreground">
               We respect your privacy. Unsubscribe at any time.
             </p>
           </form>
@@ -167,12 +168,12 @@ const Newsletter = () => {
 
           {isDevelopmentMode && (
             <div className="mt-4">
-              <button
+              <Button variant="link"
                 onClick={clearLocalStorageSubscribers}
-                className="text-xs underline text-primary-foreground/50 hover:text-primary-foreground/70"
+                className="text-xs underline text-muted-foreground hover:text-muted-foreground"
               >
                 Clear Local Subscribers (Dev Only)
-              </button>
+              </Button>
             </div>
           )}
         </div>

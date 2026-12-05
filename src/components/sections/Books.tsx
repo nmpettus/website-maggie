@@ -7,6 +7,7 @@ import ReviewsModal, { Review } from "@/components/ReviewsModal";
 import bookReviews, { booksData, SamplePage } from "@/data/bookReviews";
 import { BookOpen, Gift, ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 
 // Define language links for each book
 const bookLanguageLinks = {
@@ -27,7 +28,7 @@ const bookLanguageLinks = {
   ]
 };
 
-const Books = () => {
+const Books = ({ featured = false }: { featured?: boolean }) => {
   const [selectedBook, setSelectedBook] = useState<string | null>(null);
   const [selectedReviews, setSelectedReviews] = useState<Review[]>([]);
   const [selectedTitle, setSelectedTitle] = useState("");
@@ -68,7 +69,7 @@ const Books = () => {
   };
 
   return (
-    <section id="books" className="py-24 bg-background">
+    <section id="books" className="py-12 md:py-16 bg-background">
       <div className="container mx-auto px-6">
         {/* Section Header */}
         <div className="text-center mb-16">
@@ -77,7 +78,7 @@ const Books = () => {
             <span className="text-sm font-medium text-primary">Our Library</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
-            Maggie's Bookshelf
+            {featured ? "Your next favorite story." : "All of Maggie’s books"}
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Beautiful Bible stories brought to life through Maggie's heartwarming adventures. 
@@ -88,18 +89,16 @@ const Books = () => {
 
         {/* Free Online Library Link */}
         <div className="flex justify-center mb-10">
-          <Link to="/online-library">
-            <button className="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-600 text-white font-medium px-6 py-3 rounded-full shadow-md transition-colors">
+          <Button asChild variant="paper"><Link to="/online-library">
               <BookOpen className="w-4 h-4" />
               Read Free Books Online
               <ArrowRight className="w-4 h-4" />
-            </button>
-          </Link>
+          </Link></Button>
         </div>
 
         {/* Books Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {booksData.filter(book => !book.isFree).map(book => (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {(featured ? ["gnlh", "gllh", "why-am-i-here", "creation", "noah", "jonah", "gods-love", "ai-adventures-book2"].flatMap(id => booksData.filter(b => b.id === id)) : booksData.filter(book => !book.isFree)).map(book => (
             <BookCard
               key={book.id}
               coverImage={book.coverImage}
@@ -154,7 +153,7 @@ const Books = () => {
         )}
         
         {/* Book Giveaway section */}
-        <BookGiveaway />
+        {featured ? <div className="text-center mt-10"><Button asChild variant="storybook" size="lg"><Link to="/books">Explore the whole bookshelf <ArrowRight /></Link></Button></div> : <BookGiveaway />}
       </div>
     </section>
   );

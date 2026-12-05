@@ -36,6 +36,13 @@ import Members from "./pages/Members";
 import BookReader from "./pages/BookReader";
 import PilgrimGame from "./pages/PilgrimGame";
 import { AuthProvider } from "./hooks/useAuth";
+import RouteScroll from "./components/storybook/RouteScroll";
+const BooksPage = lazy(() => import("./pages/destinations/BooksPage"));
+const GamesPage = lazy(() => import("./pages/destinations/GamesPage"));
+const DownloadsPage = lazy(() => import("./pages/destinations/DownloadsPage"));
+const CharactersPage = lazy(() => import("./pages/destinations/CharactersPage"));
+const ParentsPage = lazy(() => import("./pages/destinations/ParentsPage"));
+const ContactPage = lazy(() => import("./pages/destinations/ContactPage"));
 
 const queryClient = new QueryClient();
 const AdminBooks = lazy(() => import("./pages/AdminBooks"));
@@ -59,9 +66,18 @@ const App = () => (
     <AuthProvider>
     <Toaster />
     <HashRouter>
+      <RouteScroll />
+      <Suspense fallback={<div className="min-h-screen flex items-center justify-center text-foreground">Opening Maggie’s world…</div>}>
       <Routes>
 
         <Route path="/" element={<HomeOrResetPassword />} />
+        <Route path="/books" element={<BooksPage />} />
+        <Route path="/games" element={<GamesPage />} />
+        <Route path="/free-downloads" element={<DownloadsPage />} />
+        <Route path="/characters" element={<CharactersPage />} />
+        <Route path="/parents-teachers" element={<ParentsPage />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/books/good-news-little-hearts" element={<SimpleBookDetails bookId="gnlh" shortTitle="Good News for Little Hearts" subtitle="Jesus Loves You! A First Gospel Story for Kids" seoDescription="An illustrated first Gospel story for ages 3–5, shared with a grown-up." keywords={["Christian picture book", "Jesus loves you", "Good News for Little Hearts"]} discover={["God loves you", "A gentle first conversation about Jesus"]} inside={["Two playful activities", "Conversation prompts and Bible references", "Illustrated for ages 3–5"]} />} />
         <Route path="/videos" element={<Videos />} />
         <Route path="/chapter-zero" element={<ChapterZero />} />
         <Route path="/ask-maggie" element={<AskMaggie />} />
@@ -149,6 +165,7 @@ const App = () => (
         />
         <Route path="*" element={<NotFoundOrResetPassword />} />
       </Routes>
+      </Suspense>
     </HashRouter>
     </AuthProvider>
   </QueryClientProvider>

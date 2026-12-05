@@ -39,7 +39,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
   const items = category?.items || [];
 
   return (
-    <Card className={`transition-all duration-300 hover:shadow-lg flex flex-col h-full ${className}`}>
+    <div className={`flex flex-col h-full ${className ?? ""}`}>
       <CardHeader className="flex items-center pb-3">
         <div className="p-3 rounded-full bg-muted mb-4">
           {category.icon}
@@ -59,7 +59,7 @@ const ActivityCard: React.FC<ActivityCardProps> = ({
           </div>
         ))}
       </CardContent>
-    </Card>
+    </div>
   );
 };
 
@@ -174,7 +174,7 @@ const ActivityItemCard: React.FC<ActivityItemCardProps> = ({ activity, isViewed,
       <CardFooter className="flex flex-col gap-2 p-3 pt-0">
         <Button 
           size="sm"
-          className={`w-full flex items-center justify-center gap-2 ${isViewed ? 'bg-emerald-600 hover:bg-emerald-700 text-primary-foreground' : 'bg-primary hover:bg-primary/90 text-primary-foreground'}`}
+          className={`w-full flex items-center justify-center gap-2 ${isViewed ? 'bg-accent hover:bg-accent/90 text-primary-foreground' : 'bg-primary hover:bg-primary/90 text-primary-foreground'}`}
           onClick={handleViewClick}
         >
           {isViewed ? (

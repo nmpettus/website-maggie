@@ -450,21 +450,20 @@ export default function Members() {
 
                   const cardBody = (
                     <>
-                      <div className="aspect-square bg-muted relative border border-black">
+                      <div className="aspect-square bg-muted relative border border-border">
                         {book.cover_image_url && (
                           <img
                             src={book.cover_image_url}
                             alt={book.title}
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-contain"
                             loading={bookIndex < 8 ? "eager" : "lazy"}
-                            fetchPriority={bookIndex < 4 ? "high" : "auto"}
                             decoding="async"
                           />
                         )}
 
                         {(locked || (isDownload && !unlocked)) && (
-                          <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                            <div className="bg-white/90 rounded-full p-3">
+                          <div className="absolute inset-0 bg-foreground/40 flex items-center justify-center">
+                            <div className="bg-background/90 rounded-full p-3">
                               <Lock className="w-6 h-6 text-foreground" />
                             </div>
                           </div>
@@ -543,7 +542,8 @@ export default function Members() {
                           <Button
                             asChild
                             size="sm"
-                            className="w-full bg-orange-500 hover:bg-orange-600 text-white font-medium rounded-full"
+                            variant="storybook"
+                            className="w-full font-medium rounded-full"
                           >
                             <a
                               href={amazonUrl}

@@ -46,7 +46,7 @@ const SimpleBookDetails = ({ bookId, shortTitle, subtitle, seoDescription, keywo
           <nav className="mb-6 text-sm text-muted-foreground">
             <Link to="/" className="hover:text-primary">Home</Link>
             <span className="mx-2">›</span>
-            <Link to="/" className="hover:text-primary">Books</Link>
+            <Link to="/books" className="hover:text-primary">Books</Link>
             <span className="mx-2">›</span>
             <span className="text-foreground">{shortTitle}</span>
           </nav>
@@ -84,7 +84,7 @@ const SimpleBookDetails = ({ bookId, shortTitle, subtitle, seoDescription, keywo
 
               <div className="space-y-3">
                 {book.amazonLink && (
-                  <Button asChild className="w-full bg-orange-500 hover:bg-orange-600 text-white rounded-full">
+                  <Button asChild variant="storybook" className="w-full rounded-full">
                     <a href={book.amazonLink} target="_blank" rel="noopener noreferrer">
                       <ExternalLink className="w-4 h-4 mr-2" />
                       Buy Paperback on Amazon

@@ -1,6 +1,6 @@
 # Books by Maggie — Storybook Redesign Rulebook
 
-Status: Norman selected Enchanted pop-up storybook with a Big playful entrance. Implementation awaits approval of the plan; no website appearance or functionality has been changed.
+Status: Norman approved Enchanted pop-up storybook with a Big playful entrance. Implemented with real cover artwork, dimensional character cutouts, Skip/Replay and dedicated destination pages.
 
 ## 1. Color palette
 

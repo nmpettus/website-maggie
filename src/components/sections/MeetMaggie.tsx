@@ -22,8 +22,8 @@ const MeetMaggie = () => {
         {/* Section Header */}
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 bg-primary/20 px-4 py-2 rounded-full mb-4">
-            <Heart className="w-4 h-4 text-primary-foreground" />
-            <span className="text-sm font-bold text-primary-foreground uppercase tracking-wide">About the Author</span>
+            <Heart className="w-4 h-4 text-primary" />
+            <span className="text-sm font-bold text-primary uppercase tracking-wide">About the Author</span>
           </div>
           <h2 className="text-3xl md:text-4xl font-display font-bold text-foreground mb-4">
             Meet Maggie

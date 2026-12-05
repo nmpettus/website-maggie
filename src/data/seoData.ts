@@ -167,8 +167,8 @@ export const bookSEOData = {
 };
 
 export const homeSEOData = {
-  title: "Christian Children's Books by Maggie | Faith-Based Stories",
-  description: "Bible stories through Maggie's eyes — Christian children's books featuring Creation, Noah's Ark, Jonah, and God's Love. Faith, love, and God's wonderful world.",
+  title: "Books by Maggie | Bible Stories, Games & Family Adventures",
+  description: "Discover faith-filled children's books, free stories, coloring pages and games with Maggie and friends. Explore Maggie's Bookshelf and Clubhouse.",
   keywords: [
     "children's bible stories",
     "christian children's books",
