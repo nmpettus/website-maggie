@@ -4,7 +4,8 @@ import { Environment, Lightformer, useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { booksData } from '@/data/bookReviews';
 import { characters } from './content';
-import { openingProgress, revealProgress } from './opening';
+import { pagePreview, PREVIEW_END_SECONDS, PREVIEW_START_SECONDS, revealProgress } from './opening';
+import { previewSpreads } from './previewPages';
 
 function palette() {
   const css = getComputedStyle(document.documentElement);
@@ -25,21 +26,39 @@ function Popups({ skip, onReady }: { skip: boolean; onReady: () => void }) {
   const root = useRef<THREE.Group>(null);
   const lid = useRef<THREE.Group>(null);
   const turning = useRef<THREE.Group>(null);
+  const pages = useRef<THREE.Group>(null);
+  const pageMeshes = useRef<Array<THREE.Mesh | null>>([]);
   const pops = useRef<Array<THREE.Group | null>>([]);
   const start = useRef<number | null>(null);
   const ready = useRef(false);
   const covers = ['creation','gnlh','gllh'].map(id => booksData.find(b=>b.id===id)?.coverImage ?? '/images/gllh-cover.jpg');
   const textures = useTexture([...covers, ...characters.map(c=>c.image)]);
+  const samples = useTexture(previewSpreads.flatMap(spread => [spread.left.src, spread.right.src]));
   const paper = useMemo(paperTexture, []);
   const colors = useMemo(palette, []);
   useFrame((state, dt) => {
     if (start.current === null) start.current = performance.now();
     const elapsed = (performance.now()-start.current)/1000;
-    const progress = openingProgress(elapsed,skip);
-    if (lid.current) lid.current.rotation.z = -(1-revealProgress(progress,0))*Math.PI*0.93;
-    if (turning.current) { turning.current.rotation.z = -Math.PI*revealProgress(progress,0.12); turning.current.visible = progress < 0.8; }
-    pops.current.forEach((pop,i) => { if (!pop) return; const t=revealProgress(progress,0.2+i*0.055); pop.scale.y=Math.max(0.001,t); });
+    const preview = pagePreview(elapsed, skip, previewSpreads.length);
+    const finale = skip ? 1 : Math.max(0, (elapsed - PREVIEW_END_SECONDS) / 3);
+    if (lid.current) lid.current.rotation.z = -(1 - Math.min(1, elapsed / PREVIEW_START_SECONDS)) * Math.PI * 0.93;
+    if (skip && lid.current) lid.current.rotation.z = 0;
+    if (lid.current) lid.current.visible = !skip && elapsed < PREVIEW_START_SECONDS;
+    if (pages.current) pages.current.visible = preview.visible;
+    if (turning.current) { turning.current.rotation.z = Math.PI * preview.turn; turning.current.visible = preview.visible && preview.turn > 0; }
+    // The right page lifts over the spine, revealing the next book underneath.
+    const indices = [preview.index * 2, (preview.turn > 0 ? preview.next : preview.index) * 2 + 1, preview.index * 2 + 1, preview.next * 2];
+    pageMeshes.current.forEach((mesh, i) => {
+      const texture = samples[indices[i]];
+      if (!mesh || !texture || !(mesh.material instanceof THREE.MeshBasicMaterial)) return;
+      mesh.material.map = texture;
+      const image = texture.image as { width?: number; height?: number } | undefined;
+      const aspect = (image?.width || 1) / (image?.height || 1);
+      mesh.scale.set(Math.min(3.52, 3.52 * aspect), Math.min(3.52, 3.52 / aspect), 1);
+    });
+    pops.current.forEach((pop,i) => { if (!pop) return; const t=revealProgress(finale,i*0.045); pop.visible=t>0; pop.scale.y=Math.max(0.001,t); });
     if (root.current) {
+      root.current.scale.setScalar(1.3 - 0.3 * Math.min(1, finale));
       const target = skip ? 0 : state.pointer.x*0.045;
       root.current.rotation.y = THREE.MathUtils.damp(root.current.rotation.y,target,3,Math.min(dt,0.05));
     }
@@ -51,7 +70,14 @@ function Popups({ skip, onReady }: { skip: boolean; onReady: () => void }) {
     {[-1,1].map(side=><mesh key={side} rotation={[-Math.PI/2,0,side*0.015]} position={[side*1.93,0.105,0]} receiveShadow><planeGeometry args={[3.72,3.65]} /><meshStandardMaterial map={paper} side={THREE.DoubleSide} /></mesh>)}
     <mesh position={[0,0.15,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[0.065,3.8]} /><meshStandardMaterial color={colors.gold} /></mesh>
     <group ref={lid} position={[0,0.15,0]}><mesh position={[-1.9,0,0]}><boxGeometry args={[3.8,0.08,3.9]} /><meshStandardMaterial map={paper} /></mesh></group>
-    <group ref={turning} position={[0,0.18,0]}><mesh position={[1.86,0,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[3.7,3.6]} /><meshStandardMaterial map={paper} side={THREE.DoubleSide} /></mesh></group>
+    <group ref={pages}>
+      {[-1,1].map((side,i)=><mesh key={side} ref={el=>{pageMeshes.current[i]=el;}} position={[side*1.91,0.125,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[1,1]} /><meshBasicMaterial map={samples[i]} toneMapped={false} /></mesh>)}
+      <group ref={turning} position={[0,0.15,0]}>
+        <mesh position={[1.91,0,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[3.72,3.65]} /><meshStandardMaterial map={paper} side={THREE.DoubleSide} /></mesh>
+        <mesh ref={el=>{pageMeshes.current[2]=el;}} position={[1.91,0.004,0]} rotation={[-Math.PI/2,0,0]}><planeGeometry args={[1,1]} /><meshBasicMaterial map={samples[1]} toneMapped={false} /></mesh>
+        <mesh ref={el=>{pageMeshes.current[3]=el;}} position={[1.91,-0.004,0]} rotation={[Math.PI/2,0,Math.PI]}><planeGeometry args={[1,1]} /><meshBasicMaterial map={samples[2]} toneMapped={false} /></mesh>
+      </group>
+    </group>
     {textures.slice(0,3).map((texture,i)=><group key={covers[i]} ref={el=>{pops.current[i]=el;}} position={[(i-1)*2.3,0.16,0.1]} rotation={[0,(i-1)*-0.12,0]}>
       <mesh position={[0,1.4,-0.08]} castShadow><boxGeometry args={[2.05,2.8,0.16]} /><meshStandardMaterial color={colors.cover} /></mesh>
       <mesh position={[0,1.4,0.015]}><planeGeometry args={[2.02,2.77]} /><meshStandardMaterial map={texture} roughness={0.75} /></mesh>
@@ -62,7 +88,7 @@ function Popups({ skip, onReady }: { skip: boolean; onReady: () => void }) {
   </group>;
 }
 export default function StorybookScene({ skip, onReady }: { skip: boolean; onReady: () => void }) {
-  return <Canvas shadows dpr={[1,1.5]} camera={{position:[0,5.2,10.8],fov:28}} gl={{alpha:true,antialias:true}} aria-label="An opening storybook with Maggie, her friends and real book covers">
+  return <Canvas shadows dpr={[1,1.5]} camera={{position:[0,7.5,10.8],fov:28}} gl={{alpha:true,antialias:true}} aria-label="A storybook flipping through real pages of Creation, Noah's Ark, Jonah and Maggie's AI Adventure before revealing Maggie and her friends">
     <ambientLight intensity={1.4} />
     <directionalLight position={[3,8,6]} intensity={2.5} castShadow shadow-mapSize={[512,512]} />
     <Environment resolution={64}><Lightformer intensity={1.5} position={[0,5,0]} scale={[10,10,1]} /><Lightformer intensity={0.7} position={[-5,2,2]} rotation-y={Math.PI/2} scale={[8,4,1]} /></Environment>
