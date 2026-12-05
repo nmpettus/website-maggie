@@ -5,6 +5,7 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { booksData } from '@/data/bookReviews';
 import { bookRoutes, shelfOrder, shelfTitles } from '@/components/storybook/content';
+import { advanceShelf } from './shelfMotion';
 
 // The landing-page shelf shows uncropped covers and titles only; every book's
 // own page carries its description, sample pages and purchase links.
@@ -26,12 +27,16 @@ export default function BookShelf() {
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     let previous = 0;
+    let position = node.scrollLeft;
+    let lastWritten = node.scrollLeft;
     const tick = (time: number) => {
       const width = firstGroup.offsetWidth;
+      if (Math.abs(node.scrollLeft - lastWritten) > 1) position = node.scrollLeft;
       if (previous && width && !paused && !interacting.current && !reducedMotion.matches) {
-        node.scrollLeft += Math.min(time - previous, 50) * 0.045;
-        if (node.scrollLeft >= width) node.scrollLeft -= width;
+        position = advanceShelf(position, time - previous, width);
+        node.scrollLeft = position;
       }
+      lastWritten = node.scrollLeft;
       previous = time;
       frame = requestAnimationFrame(tick);
     };
@@ -56,13 +61,12 @@ export default function BookShelf() {
         <div className="relative">
           <div className="book-shelf-niche">
             <div ref={rail} className="book-shelf-rail" aria-label="Maggie's books"
-              onMouseEnter={() => { interacting.current = true; }}
-              onMouseLeave={() => { interacting.current = false; }}
-              onFocusCapture={() => { interacting.current = true; }}
+              onPointerDown={() => { interacting.current = true; }}
+              onPointerUp={() => { interacting.current = false; }}
+              onPointerCancel={() => { interacting.current = false; }}
+              onPointerLeave={() => { interacting.current = false; }}
+              onFocusCapture={event => { interacting.current = event.target.matches(':focus-visible'); }}
               onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) interacting.current = false; }}
-              onTouchStart={() => { interacting.current = true; }}
-              onTouchEnd={() => { interacting.current = false; }}
-              onTouchCancel={() => { interacting.current = false; }}
             >
               {[0, 1].map(copy => <div key={copy} ref={copy === 0 ? group : undefined} className="book-shelf-group" aria-hidden={copy === 1 ? true : undefined}>
               {shelfBooks.map(book => {
