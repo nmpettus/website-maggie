@@ -122,6 +122,7 @@ const Books = ({ featured = false }: { featured?: boolean }) => {
               onOpenReviews={handleOpenReviews}
               onImageClick={handleImageClick}
               onOpenSample={handleOpenSample}
+              compact={featured}
             />
           ))}
         </div>

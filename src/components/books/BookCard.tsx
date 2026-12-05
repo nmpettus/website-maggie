@@ -7,10 +7,15 @@ import type { SamplePage } from '@/data/bookReviews';
 import { bookRoutes } from '@/components/storybook/content';
 interface BookCardProps {
  coverImage:string; title:string; languages:string[]; languageLinks?:{language:string;url:string}[]; description:string;reviewCount:number;amazonLink:string;kindleLink:string;appleBooksLink?:string;bookId:string;isNew?:boolean;comingSoon?:boolean;isFree?:boolean;pdfDownloadUrl?:string;samplePages?:SamplePage[];
- onOpenReviews:(id:string,title:string)=>void;onImageClick:(src:string)=>void;onOpenSample:(id:string,title:string)=>void;
+ onOpenReviews:(id:string,title:string)=>void;onImageClick:(src:string)=>void;onOpenSample:(id:string,title:string)=>void;compact?:boolean;
 }
 export default function BookCard(b:BookCardProps){
  const route=bookRoutes[b.bookId];
+ if(b.compact&&route) return <Card className="group rounded-2xl overflow-hidden bg-card shadow-elegant motion-safe:hover:-translate-y-1 transition-transform duration-300 flex flex-col h-full">
+  <Link to={route} className="relative bg-muted/40 p-6 block" aria-label={`See details for ${b.title}`}><div className="absolute top-3 left-3 z-10">{b.isNew?<Badge className="bg-rose text-primary-foreground">New Release</Badge>:null}</div><img loading="lazy" src={b.coverImage} alt={`${b.title} book cover`} className="w-full h-64 object-contain shadow-book transition-transform duration-500 motion-safe:group-hover:rotate-2"/></Link>
+  <CardContent className="p-5 flex flex-col flex-1 gap-3"><h3 className="text-lg">{b.title.replace(/MAGGIE/g,'Maggie')}</h3>
+   <div className="grid gap-2 mt-auto">{b.amazonLink&&<Button asChild variant="storybook"><a href={b.amazonLink} target="_blank" rel="noopener noreferrer"><ShoppingCart/>See on Amazon<ExternalLink/></a></Button>}<Button asChild variant="paper"><Link to={route}><Eye/>Details &amp; Sample Pages</Link></Button></div>
+  </CardContent></Card>;
  return <Card className="group rounded-2xl overflow-hidden bg-card shadow-elegant motion-safe:hover:-translate-y-1 transition-transform duration-300 flex flex-col h-full">
   <div className="relative bg-muted/40 p-6"><div className="absolute top-3 left-3 z-10">{b.isFree?<Badge className="bg-accent text-accent-foreground">Free</Badge>:b.comingSoon?<Badge>Coming Soon</Badge>:b.isNew?<Badge className="bg-rose text-primary-foreground">New Release</Badge>:null}</div>
    <Button variant="ghost" className="w-full h-64 p-0 hover:bg-transparent" onClick={()=>b.onImageClick(b.coverImage)} aria-label={`Enlarge ${b.title} cover`}><img loading="lazy" src={b.coverImage} alt={`${b.title} book cover`} className="w-full h-full object-contain shadow-book transition-transform duration-500 motion-safe:group-hover:rotate-2"/></Button>
