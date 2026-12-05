@@ -24,7 +24,7 @@ export const bookRoutes: Record<string, string> = {
   thanksgiving:'/books/thanksgiving', christmas:'/books/christmas', easter:'/books/easter', 'independence-day':'/books/independence-day',
 };
 // Landing-page shelf order and the short spine titles shown under each cover.
-export const shelfOrder = ['gnlh', 'gllh', 'why-am-i-here', 'creation', 'noah', 'jonah', 'gods-love', 'ai-adventures-book2'];
+export const shelfOrder = ['gnlh', 'gllh', 'why-am-i-here', 'creation', 'noah', 'jonah', 'gods-love', 'ai-adventures-book2', 'ai-adventures', 'thanksgiving', 'christmas', 'independence-day', 'easter', 'bible-heroes'];
 export const shelfTitles: Record<string, string> = {
   gnlh: 'Good News for Little Hearts',
   gllh: "God's Love for Little Hearts",
@@ -34,4 +34,10 @@ export const shelfTitles: Record<string, string> = {
   jonah: 'Jonah',
   'gods-love': "God's Love",
   'ai-adventures-book2': "Maggie's AI Adventure — Book 2",
+  'ai-adventures': 'AI Adventures with Maggie',
+  thanksgiving: 'The First Thanksgiving',
+  christmas: 'Christmas as told by Maggie',
+  'independence-day': 'Independence Day',
+  easter: 'The Easter Story',
+  'bible-heroes': 'Bible Heroes and Heroines',
 };

@@ -6,3 +6,4 @@
 - Use `RouteScroll` inside HashRouter for destination scroll restoration and legacy home-section redirects so old bookmarks remain usable.
 - Centralize public book-detail paths and game links in storybook content; preserve provider-specific purchase and library-access logic in their existing modules.
 - Resolve generated asset pointers through `assetUrl` for public-host compatibility; no changes to protected library storage are part of visual redesigns.
+- Populate the home shelf from the complete public book catalog, looping duplicate covers with ref-driven scrolling; pause for interaction and reduced motion so all books stay accessible without frame-by-frame React updates.
