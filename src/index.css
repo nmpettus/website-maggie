@@ -182,5 +182,99 @@
 .fallback-covers img:last-child { transform: rotate(8deg); }
 .fallback-maggie { position: absolute; height: 125px; bottom: 0; left: 18%; object-fit: contain; }
 #books, #maggie, #newsletter { scroll-margin-top: 90px; }
+
+/* Landing-page library shelf: uncropped covers standing on a wooden board. */
+.book-shelf-niche {
+  --shelf-cover-h: 214px;
+  --shelf-top-pad: 26px;
+  position: relative;
+  padding: var(--shelf-top-pad) 18px 0;
+  background: linear-gradient(180deg, hsl(var(--muted)) 0%, hsl(var(--background)) 82%);
+  border-radius: 18px 18px 0 0;
+  box-shadow: inset 0 14px 22px -18px hsl(var(--foreground) / 0.45);
+}
+.book-shelf-niche::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(var(--shelf-top-pad) + var(--shelf-cover-h));
+  height: 16px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(180deg, hsl(var(--gold)) 0%, hsl(var(--primary)) 55%, hsl(var(--primary)) 100%);
+  box-shadow: 0 16px 24px -14px hsl(var(--foreground) / 0.45), inset 0 1px 0 hsl(var(--gold-light) / 0.7);
+}
+.book-shelf-rail {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 26px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0 8px 34px;
+  scrollbar-width: thin;
+}
+.book-shelf-item {
+  position: relative;
+  flex: 0 0 auto;
+  width: 172px;
+  scroll-snap-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-radius: 12px;
+  outline: none;
+}
+.book-shelf-cover {
+  width: 100%;
+  height: var(--shelf-cover-h);
+  object-fit: contain;
+  filter: drop-shadow(0 14px 12px hsl(var(--foreground) / 0.18));
+  transition: transform 0.35s ease;
+  transform-origin: bottom center;
+}
+.book-shelf-item:hover .book-shelf-cover,
+.book-shelf-item:focus-visible .book-shelf-cover {
+  transform: translateY(-10px) rotate(-1.2deg);
+}
+.book-shelf-item:focus-visible {
+  box-shadow: 0 0 0 3px hsl(var(--ring) / 0.5);
+}
+.book-shelf-title {
+  margin-top: 26px;
+  font-family: var(--font-heading);
+  font-size: 14px;
+  line-height: 1.3;
+  color: hsl(var(--foreground));
+}
+.book-shelf-new {
+  position: absolute;
+  top: -4px;
+  left: 0;
+  z-index: 2;
+  background: hsl(var(--rose));
+  color: hsl(var(--rose-light));
+  font-size: 10px;
+  padding: 0 8px;
+}
+.book-shelf-arrow {
+  position: absolute;
+  top: calc(var(--shelf-top-pad) + var(--shelf-cover-h) / 2);
+  z-index: 3;
+  transform: translateY(-50%);
+}
+.book-shelf-arrow-left { left: -6px; }
+.book-shelf-arrow-right { right: -6px; }
+@media (max-width: 767px) {
+  .book-shelf-arrow { display: none; }
+}
+@media (max-width: 640px) {
+  .book-shelf-niche { --shelf-cover-h: 168px; --shelf-top-pad: 18px; padding: var(--shelf-top-pad) 12px 0; }
+  .book-shelf-item { width: 136px; }
+  .book-shelf-rail { gap: 18px; padding-bottom: 28px; }
+  .book-shelf-title { font-size: 12px; margin-top: 20px; }
+}
 @media(max-width:640px){ .storybook-scene {height:195px;} .storybook-fallback {padding:25px 20px 30px;} .fallback-covers {gap:8px;} .fallback-maggie {height:85px;} }
 @media(prefers-reduced-motion:reduce){ *, *::before, *::after {animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;} }
