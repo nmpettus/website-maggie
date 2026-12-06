@@ -37,8 +37,8 @@ function Popups({ skip, onReady }: { skip: boolean; onReady: () => void }) {
   const paper = useMemo(paperTexture, []);
   const colors = useMemo(palette, []);
   useFrame((state, dt) => {
-    if (start.current === null) start.current = performance.now();
-    const elapsed = (performance.now()-start.current)/1000;
+    start.current = (start.current ?? 0) + Math.min(dt, 0.05);
+    const elapsed = start.current;
     const preview = pagePreview(elapsed, skip, previewSpreads.length);
     const finale = skip ? 1 : Math.max(0, (elapsed - PREVIEW_END_SECONDS) / 3);
     if (lid.current) lid.current.rotation.z = -(1 - Math.min(1, elapsed / PREVIEW_START_SECONDS)) * Math.PI * 0.93;

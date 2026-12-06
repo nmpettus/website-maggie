@@ -30,6 +30,14 @@ export default function Hero() {
  const complete=useCallback(()=>setFinished(true),[]);
  const onReady=useCallback(()=>setReady(true),[]);
  useEffect(()=>{if(!ready||finished||reduced)return;const timer=setTimeout(complete,OPENING_SECONDS*1000);return ()=>clearTimeout(timer);},[ready,finished,reduced,replay,complete]);
+ useEffect(()=>{
+   let hidden=false;
+   const restart=()=>{setFinished(false);setReady(false);setReplay(v=>v+1);};
+   const onVis=()=>{if(document.hidden){hidden=true;}else if(hidden){hidden=false;restart();}};
+   const onShow=(e:PageTransitionEvent)=>{if(e.persisted)restart();};
+   document.addEventListener('visibilitychange',onVis);window.addEventListener('pageshow',onShow);
+   return ()=>{document.removeEventListener('visibilitychange',onVis);window.removeEventListener('pageshow',onShow);};
+ },[]);
  return <section id="home" className="storybook-hero relative overflow-hidden">
    <img src={assetUrl(meadow.url)} className="absolute inset-0 h-full w-full object-cover" alt="" loading="eager" />
    <div className="relative z-10 container px-5 pt-28 md:pt-32 text-center">
