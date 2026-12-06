@@ -172,7 +172,7 @@
 /* The opening is an unframed paper stage; typography stays outside the canvas. */
 .storybook-hero { background: hsl(var(--background)); }
 .storybook-eyebrow { color: hsl(var(--secondary)); font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0; text-transform: uppercase; }
-.storybook-scene { height: 350px; max-width: 1200px; margin: 0 auto; }
+.storybook-scene { height: 560px; max-width: 1500px; margin: 0 auto; }
 .storybook-scene canvas { touch-action: pan-y; }
 .storybook-footer { background: hsl(var(--footer)); color: hsl(var(--footer-foreground)); }
 .storybook-fallback { height: 100%; display: flex; align-items: center; justify-content: center; position: relative; max-width: 750px; margin: auto; padding: 45px 50px 30px; }
@@ -276,5 +276,5 @@
   .book-shelf-group { gap: 22px; padding-right: 22px; }
   .book-shelf-title { font-size: 12px; margin-top: 20px; }
 }
-@media(max-width:640px){ .storybook-scene {height:195px;} .storybook-fallback {padding:25px 20px 30px;} .fallback-covers {gap:8px;} .fallback-maggie {height:85px;} }
+@media(max-width:640px){ .storybook-scene {height:300px;} .storybook-fallback {padding:25px 20px 30px;} .fallback-covers {gap:8px;} .fallback-maggie {height:85px;} }
 @media(prefers-reduced-motion:reduce){ *, *::before, *::after {animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;} }

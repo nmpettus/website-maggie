@@ -1,6 +1,7 @@
-import { Component, lazy, Suspense, useCallback, useEffect, useState, type ReactNode } from 'react';
+import { Component, lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Heart, RotateCcw, SkipForward } from 'lucide-react';
+import { ArrowRight, BookOpen, Heart, RotateCcw, SkipForward, Volume2, VolumeX } from 'lucide-react';
+import music from '@/assets/storybook_fantasy_music.mp3.asset.json';
 import { Button } from '@/components/ui/button';
 import meadow from '@/assets/storybook-meadow.webp.asset.json';
 import { assetUrl } from '@/lib/assetUrl';
@@ -27,6 +28,22 @@ export default function Hero() {
    try { const canvas=document.createElement('canvas'); const gl=canvas.getContext('webgl2')||canvas.getContext('webgl'); setSupported(Boolean(gl)); gl?.getExtension('WEBGL_lose_context')?.loseContext(); } catch {setSupported(false);}
    return ()=>media.removeEventListener('change',update);
  },[]);
+ const audio=useRef<HTMLAudioElement|null>(null);
+ const [musicOn,setMusicOn]=useState(()=>localStorage.getItem('storybook-music')!=='off');
+ useEffect(()=>{
+   const el=new Audio(assetUrl(music.url)); el.loop=true; el.volume=0.35; audio.current=el;
+   return ()=>{el.pause();audio.current=null;};
+ },[]);
+ useEffect(()=>{
+   const el=audio.current; if(!el) return;
+   if(!musicOn){el.pause();return;}
+   // Browsers block sound until the visitor interacts, so retry on the first tap, click or key.
+   const tryPlay=()=>{el.play().then(()=>remove()).catch(()=>{});};
+   const remove=()=>{['pointerdown','keydown','touchstart'].forEach(e=>window.removeEventListener(e,tryPlay));};
+   ['pointerdown','keydown','touchstart'].forEach(e=>window.addEventListener(e,tryPlay));
+   tryPlay(); return remove;
+ },[musicOn]);
+ const toggleMusic=()=>{setMusicOn(v=>{localStorage.setItem('storybook-music',v?'off':'on');return !v;});};
  const complete=useCallback(()=>setFinished(true),[]);
  const onReady=useCallback(()=>setReady(true),[]);
  useEffect(()=>{if(!ready||finished||reduced)return;const timer=setTimeout(complete,OPENING_SECONDS*1000);return ()=>clearTimeout(timer);},[ready,finished,reduced,replay,complete]);
@@ -48,7 +65,8 @@ export default function Hero() {
     <div className="flex flex-wrap justify-center gap-3 mt-4 md:mt-6"><Button variant="storybook" size="lg" asChild><Link to="/books"><BookOpen />Explore the Books<ArrowRight /></Link></Button><Button variant="paper" size="lg" asChild><Link to="/online-library">Read Free Stories<ArrowRight /></Link></Button></div>
    </div>
    <div className="storybook-scene relative" data-scene-ready={ready || reduced || !supported ? 'true':undefined}>
-    <div className="absolute bottom-1 right-5 md:top-2 md:bottom-auto md:right-12 z-20">
+    <div className="absolute bottom-1 right-5 md:top-2 md:bottom-auto md:right-12 z-20 flex gap-2">
+      <Button variant="paper" size="sm" onClick={toggleMusic} aria-label={musicOn?'Turn music off':'Turn music on'}>{musicOn?<Volume2 />:<VolumeX />}{musicOn?'Music on':'Music off'}</Button>
       {!reduced&&supported&&<Button variant="paper" size="sm" onClick={()=>{if(finished){setFinished(false);setReady(false);setReplay(v=>v+1);}else complete();}} aria-label={finished?'Replay opening':'Skip opening'}>{finished?<RotateCcw />:<SkipForward />}{finished?'Replay the magic':'Skip opening'}</Button>}
     </div>
     {!reduced&&supported?<SceneBoundary fallback={<IllustratedBook />}><Suspense fallback={<IllustratedBook />}><Scene key={replay} skip={finished} onReady={onReady}/></Suspense></SceneBoundary>:<IllustratedBook/>}
