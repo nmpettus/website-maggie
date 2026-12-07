@@ -1,7 +1,5 @@
-# Storybook redesign
-
-- [x] Record the chosen enchanted pop-up storybook direction.
-- [x] Incorporate the big, playful, skippable opening into the design guide and plan.
-- [x] Approve the redesign plan.
-- [x] Implement the opening, shared visual style, and dedicated destination pages.
-- [x] Verify navigation, real book previews, preserved Clubhouse flows, and desktop/mobile rendering.
+# Spectacular opening
+- [x] Full-screen opening, start/sound gate, replay and return behavior.
+- [x] Flying book, dimensional pop-up scenes, camera choreography and cover finale.
+- [x] New fantasy music and timed effects.
+- [x] Tests and desktop/mobile screenshots; commit.

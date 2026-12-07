@@ -40,6 +40,9 @@
     --lavender: 185 22% 91%;
     --sky: 185 28% 79%;
     --charcoal: 17 19% 15%;
+    --cinema: 219 40% 11%;
+    --cinema-foreground: 40 72% 93%;
+    --cinema-glow: 36 89% 70%;
     --footer: 0 0% 4%;
     --footer-foreground: 40 60% 98%;
     --gradient-page: linear-gradient(hsl(var(--background)),hsl(var(--background)));
@@ -169,7 +172,7 @@
   }
 }
 
-/* The opening is an unframed paper stage; typography stays outside the canvas. */
+/* The opening expands into a cinematic stage, then returns to the paper hero. */
 .storybook-hero { background: hsl(var(--background)); }
 .storybook-eyebrow { color: hsl(var(--secondary)); font-family: var(--font-body); font-size: 12px; font-weight: 800; letter-spacing: 0; text-transform: uppercase; }
 .storybook-scene { height: 560px; max-width: 1500px; margin: 0 auto; }
@@ -278,3 +281,20 @@
 }
 @media(max-width:640px){ .storybook-scene {height:300px;} .storybook-fallback {padding:25px 20px 30px;} .fallback-covers {gap:8px;} .fallback-maggie {height:85px;} }
 @media(prefers-reduced-motion:reduce){ *, *::before, *::after {animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;} }
+
+.storybook-cinema { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; z-index: 100; margin: 0; background: radial-gradient(ellipse at 50% 65%, hsl(var(--secondary) / .6), hsl(var(--cinema)) 72%), hsl(var(--cinema)); color: hsl(var(--cinema-foreground)); isolation: isolate; }
+.storybook-cinema canvas { position: relative; z-index: 1; touch-action: none; }
+.cinema-halo { position: absolute; width: 65vw; height: 40vh; bottom: 18%; left: 18%; border-radius: 50%; background: hsl(var(--cinema-glow) / .13); filter: blur(65px); pointer-events: none; }
+.cinema-heading { position: absolute; top: 8%; left: 8%; right: 8%; z-index: 2; text-align: center; pointer-events: none; }
+.cinema-heading h2 { font-size: clamp(26px, 3.5vw, 62px); line-height: 1.15; margin: 12px 0; text-shadow: 0 3px 18px hsl(var(--cinema)); }
+.cinema-heading p { font-size: clamp(13px, 1.3vw, 18px); opacity: .8; }
+.cinema-kicker { font-size: 11px; font-weight: 800; letter-spacing: .3em; color: hsl(var(--cinema-glow)); }
+.opening-controls { position: absolute; top: 12px; right: 24px; display: flex; gap: 8px; z-index: 3; }
+.opening-controls-cinema { top: 24px; right: 24px; }
+.cinema-start { position: absolute; bottom: 8%; left: 12px; right: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 3; }
+.cinema-start > button:first-child { min-height: 60px; font-size: clamp(16px,1.4vw,20px); box-shadow: 0 0 40px hsl(var(--cinema-glow) / .35); }
+.cinema-silent { color: hsl(var(--cinema-foreground)); }
+.cinema-start p { font-size: 11px; opacity: .7; letter-spacing: .06em; }
+.cinema-footer { position: absolute; z-index: 2; bottom: 5%; left: 0; right: 0; display: flex; gap: 9px; justify-content: center; align-items: center; font-size: 12px; letter-spacing: .08em; color: hsl(var(--cinema-glow)); pointer-events: none; }
+.opening-sound-error { position: absolute; bottom: 12%; left: 10%; right: 10%; z-index: 4; text-align: center; padding: 10px; background: hsl(var(--background)); color: hsl(var(--foreground)); border-radius: 10px; font-size: 13px; }
+@media(max-width:640px) { .storybook-cinema { height: 100dvh; } .cinema-heading { top: 15%; left: 5%; right: 5%; } .opening-controls { right: 12px; } .opening-controls-cinema { top: 16px; right: 12px; } .cinema-start { bottom: 9%; } }
