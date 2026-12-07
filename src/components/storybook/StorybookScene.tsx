@@ -48,8 +48,10 @@ function Popups({ skip, playing, onReady, onComplete, onPhase }: SceneProps) {
     return ()=>{if(window.__storybook===api)delete window.__storybook;};
   },[]);
   const covers = ['creation','noah','jonah','gnlh','gllh'].map(id => booksData.find(b=>b.id===id)?.coverImage ?? '/images/gllh-cover.jpg');
-  const textures = useTexture([...covers, ...characters.map(c=>c.image)]);
-  const samples = useTexture(previewSpreads.flatMap(spread => [spread.left.src, spread.right.src]));
+  // Start all artwork requests together instead of waiting for covers before samples.
+  const artwork = useTexture([...covers, ...characters.map(c=>c.image), ...previewSpreads.flatMap(spread => [spread.left.src, spread.right.src])]);
+  const textures = useMemo(()=>artwork.slice(0, covers.length+characters.length),[artwork]);
+  const samples = artwork.slice(covers.length+characters.length);
   const puppets=useMemo(()=>textures.slice(5).map(texture=>{
     const source=texture.image as HTMLImageElement;
     const canvas=document.createElement('canvas');const ratio=Math.min(1,512/source.width);canvas.width=source.width*ratio;canvas.height=source.height*ratio;

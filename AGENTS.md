@@ -7,6 +7,7 @@
 - Centralize public book-detail paths and game links in storybook content; preserve provider-specific purchase and library-access logic in their existing modules.
 - Resolve generated asset pointers through `assetUrl` for public-host compatibility; no changes to protected library storage are part of visual redesigns.
 - Populate the home shelf from the complete public book catalog, looping duplicate covers with ref-driven fractional scrolling; pause only for explicit pause, pointer press, keyboard focus or reduced motion, not hover, so movement stays visible and covers stay accessible without frame-by-frame React updates.
-- The opening uses a full-screen tap-to-start sound gate; only label sound as playing after playback succeeds, and keep silent playback and Skip available so autoplay restrictions never block browsing.
+- Start the full-screen opening automatically, load scene artwork in parallel, and attempt music once per home mount without looping or restarting it on Replay/tab return; only label sound as playing after playback succeeds, with a separate music button when browsers block autoplay.
+- Share early scene loading and the lazy boundary through `storybook/loadScene` so they reuse one in-flight import; isolate that loader in opening control tests rather than mocking WebGL.
 - Drive opening completion from the scene's active elapsed clock, not a separate wall timer, so slow rendering or loading cannot truncate the show. Keep `window.__storybook.seek(seconds)` dev-only for phase screenshots.
 - Pop-up worlds are intentional folded-paper sculptures with real book-page textures and illustrated character puppets; do not claim the puppets are rigged 3D character models.
