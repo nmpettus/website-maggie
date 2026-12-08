@@ -25,13 +25,13 @@ export default function Giveaway() {
   const enter = useMutation({ mutationFn: async () => {
     const parsed = giveawayEntrySchema.safeParse({ email, consent });
     if (!parsed.success) throw new Error(parsed.error.issues[0].message);
-    const { data, error } = await supabase.functions.invoke('book-giveaway', { body: { action: 'enter', ...parsed.data, website, prize_book_id: campaign?.prize_book_id, rules: campaign?.rules, closes_at: campaign?.closes_at } });
+    const { data, error } = await supabase.functions.invoke('book-giveaway', { body: { action: 'enter', ...parsed.data, website, prize_book_id: campaign?.prize_book_id, rules: campaign?.rules, round_number: campaign?.round_number } });
     if (error) {
       const detail = await error.context?.json?.().catch(() => null);
       throw new Error(detail?.error || 'Your entry could not be saved. Please try again.');
     }
     if (!data?.success) throw new Error(data?.error || 'Your entry could not be saved.');
-  } });
+  }, onSuccess: () => settings.refetch() });
 
   return <PageFrame title="A little book. A big adventure." description="Enter Maggie’s book giveaway for the chance to bring a new story home.">
     <section className="container px-6 pb-20">
@@ -44,10 +44,15 @@ export default function Giveaway() {
         <div className="rounded-3xl border border-border bg-card p-8 md:p-10 shadow-sm">
           <h2 className="text-3xl mb-4">Your next story could be a gift.</h2>
           {settings.isPending ? <p role="status">Loading giveaway details…</p> : settings.isError ? <div role="alert"><p>{settings.error.message}</p><Button variant="paper" onClick={() => settings.refetch()} className="mt-4">Try again</Button></div> : <>
-            <p className="font-bold text-secondary mb-6" role="status">{open ? 'Entries are open!' : campaign?.closes_at && Date.parse(campaign.closes_at) <= Date.now() ? 'This giveaway has closed.' : 'The next giveaway is coming soon.'}</p>
-            {campaign?.closes_at && <p className="mb-4 text-foreground">Entries close: {new Date(campaign.closes_at).toLocaleString(undefined, { dateStyle: 'long', timeStyle: 'short' })} (your local time).</p>}
+            <p className="font-bold text-secondary mb-6" role="status">{open ? 'Entries are open!' : (campaign?.entry_count ?? 0) >= 20 ? 'This round is full. A new book is coming next!' : 'The next giveaway is coming soon.'}</p>
+            <div className="rounded-xl border border-primary/25 bg-primary/10 p-5 mb-6">
+              <h3 className="text-xl mb-2">Be signup 1, 10, or 20 to win!</h3>
+              <p className="leading-relaxed">The first, tenth, and twentieth unique email signups each win this book. Entries close after twenty signups, then Norman chooses a different book for the next round.</p>
+              <p className="font-bold mt-4">Round {campaign?.round_number ?? 1}: {campaign?.entry_count ?? 0} of 20 signups</p>
+              <progress value={campaign?.entry_count ?? 0} max={20} aria-label="Giveaway signup progress" className="w-full mt-3 accent-[hsl(var(--secondary))]" />
+            </div>
             {campaign?.rules && <div className="bg-muted/50 rounded-xl p-5 mb-6"><h3 className="text-xl mb-3">Giveaway rules</h3><p className="whitespace-pre-wrap text-foreground leading-relaxed">{campaign.rules}</p></div>}
-            {!open && <p className="text-muted-foreground mb-6">{campaign?.is_open ? 'Thank you for your interest in Maggie’s stories.' : 'The prize, closing date, and entry rules will appear here before entries open.'}</p>}
+            {!open && <p className="text-muted-foreground mb-6">{(campaign?.entry_count ?? 0) >= 20 ? 'Entries are paused while Norman selects the next prize. Each new round starts at signup one.' : 'The full entry and shipping rules will appear here before entries open.'}</p>}
             {enter.isSuccess ? <div role="status" className="rounded-xl bg-secondary/10 p-6"><CheckCircle2 className="h-9 w-9 text-secondary mb-3" /><h3 className="text-2xl mb-2">Your entry is saved!</h3><p>Thank you for joining Maggie’s book giveaway. Your email lets Norman contact you about the giveaway.</p></div> : <form onSubmit={event => { event.preventDefault(); setFormError(''); const result = giveawayEntrySchema.safeParse({ email, consent }); if (!result.success) { setFormError(result.error.issues[0].message); return; } enter.mutate(); }}>
               <label htmlFor="giveaway-email" className="block font-bold text-lg mb-2">Email address</label>
               <Input id="giveaway-email" type="email" autoComplete="email" maxLength={254} required value={email} onChange={event => setEmail(event.target.value)} disabled={!open || enter.isPending} className="h-12 text-lg" aria-describedby="giveaway-privacy giveaway-error" />

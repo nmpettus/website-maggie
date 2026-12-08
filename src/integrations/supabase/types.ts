@@ -158,27 +158,67 @@ export type Database = {
         }
         Relationships: []
       }
+      giveaway_round_entries: {
+        Row: {
+          accepted_rules: string
+          created_at: string
+          email: string
+          entry_number: number
+          id: string
+          is_winner: boolean | null
+          prize_book_id: string
+          round_number: number
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_rules: string
+          created_at?: string
+          email: string
+          entry_number: number
+          id?: string
+          is_winner?: never
+          prize_book_id: string
+          round_number: number
+        }
+        Update: {
+          accepted_rules?: string
+          created_at?: string
+          email?: string
+          entry_number?: number
+          id?: string
+          is_winner?: never
+          prize_book_id?: string
+          round_number?: number
+        }
+        Relationships: []
+      }
       giveaway_settings: {
         Row: {
           closes_at: string | null
+          entry_count: number
           id: number
           is_open: boolean
           prize_book_id: string
+          round_number: number
           rules: string
         }
         ComputedFields: never
         Insert: {
           closes_at?: string | null
+          entry_count?: number
           id?: number
           is_open?: boolean
           prize_book_id?: string
+          round_number?: number
           rules?: string
         }
         Update: {
           closes_at?: string | null
+          entry_count?: number
           id?: number
           is_open?: boolean
           prize_book_id?: string
+          round_number?: number
           rules?: string
         }
         Relationships: []
@@ -421,6 +461,15 @@ export type Database = {
         Args: { _environment: string; _user_id: string }
         Returns: number
       }
+      enter_giveaway_round: {
+        Args: {
+          _email: string
+          _prize_book_id: string
+          _round_number: number
+          _rules: string
+        }
+        Returns: undefined
+      }
       get_credit_balance: {
         Args: { _environment: string; _user_id: string }
         Returns: number
@@ -452,6 +501,10 @@ export type Database = {
       }
       plan_monthly_credits: { Args: { _price_id: string }; Returns: number }
       spend_credits: { Args: { _book_id: string }; Returns: Json }
+      start_next_giveaway_round: {
+        Args: { _prize_book_id: string; _rules: string }
+        Returns: undefined
+      }
       submit_giveaway_entry: {
         Args: {
           _closes_at: string

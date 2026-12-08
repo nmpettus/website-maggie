@@ -10,6 +10,7 @@
     "build": "vite build && node scripts/verify-hostinger-build.mjs && node scripts/package-hostinger-upload.mjs",
     "build:dev": "vite build --mode development",
     "lint": "eslint .",
+    "test:giveaway": "vitest run src/lib/giveaway.test.ts --maxWorkers=2 && python3 scripts/test-giveaway-rounds.py",
     "preview": "vite preview"
   },
   "dependencies": {

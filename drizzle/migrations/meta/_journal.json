@@ -15,6 +15,20 @@
       "when": 1796769090953,
       "tag": "0001_create_book_giveaway",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796769582024,
+      "tag": "0002_numbered_giveaway_rounds",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796769679875,
+      "tag": "0003_protect_giveaway_round_counters",
+      "breakpoints": true
     }
   ]
 }
