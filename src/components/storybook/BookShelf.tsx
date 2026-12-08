@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
+import { ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Gift } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { booksData } from '@/data/bookReviews';
@@ -116,6 +116,9 @@ export default function BookShelf() {
               Explore the whole bookshelf
               <ArrowRight />
             </Link>
+          </Button>
+          <Button asChild variant="paper" size="lg" className="mt-3 sm:mt-0 sm:ml-3">
+            <Link to="/giveaway"><Gift /> Win a Maggie book</Link>
           </Button>
         </div>
       </div>

@@ -11,3 +11,4 @@
 - Share early scene loading and the lazy boundary through `storybook/loadScene` so they reuse one in-flight import; isolate that loader in opening control tests rather than mocking WebGL.
 - Drive opening completion from the scene's active elapsed clock, not a separate wall timer, so slow rendering or loading cannot truncate the show. Keep `window.__storybook.seek(seconds)` dev-only for phase screenshots.
 - Pop-up worlds are intentional folded-paper sculptures with real book-page textures and illustrated character puppets; do not claim the puppets are rigged 3D character models.
+- Giveaways use a public no-private-data edge handler and a service-only atomic insert routine; admins manage settings and read entries through RLS, keeping emails private and stale or closed entries rejected.

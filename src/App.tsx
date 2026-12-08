@@ -43,6 +43,8 @@ const DownloadsPage = lazy(() => import("./pages/destinations/DownloadsPage"));
 const CharactersPage = lazy(() => import("./pages/destinations/CharactersPage"));
 const ParentsPage = lazy(() => import("./pages/destinations/ParentsPage"));
 const ContactPage = lazy(() => import("./pages/destinations/ContactPage"));
+const Giveaway = lazy(() => import("./pages/Giveaway"));
+const AdminGiveaway = lazy(() => import("./pages/AdminGiveaway"));
 
 const queryClient = new QueryClient();
 const AdminBooks = lazy(() => import("./pages/AdminBooks"));
@@ -77,6 +79,8 @@ const App = () => (
         <Route path="/characters" element={<CharactersPage />} />
         <Route path="/parents-teachers" element={<ParentsPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/giveaway" element={<Giveaway />} />
+        <Route path="/admin/giveaway" element={<AdminGiveaway />} />
         <Route path="/books/good-news-little-hearts" element={<SimpleBookDetails bookId="gnlh" shortTitle="Good News for Little Hearts" subtitle="Jesus Loves You! A First Gospel Story for Kids" seoDescription="An illustrated first Gospel story for ages 3–5, shared with a grown-up." keywords={["Christian picture book", "Jesus loves you", "Good News for Little Hearts"]} discover={["God loves you", "A gentle first conversation about Jesus"]} inside={["Two playful activities", "Conversation prompts and Bible references", "Illustrated for ages 3–5"]} />} />
         <Route path="/videos" element={<Videos />} />
         <Route path="/chapter-zero" element={<ChapterZero />} />

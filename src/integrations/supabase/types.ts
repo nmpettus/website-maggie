@@ -133,6 +133,56 @@ export type Database = {
         }
         Relationships: []
       }
+      giveaway_entries: {
+        Row: {
+          accepted_rules: string
+          created_at: string
+          email: string
+          id: string
+          prize_book_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_rules: string
+          created_at?: string
+          email: string
+          id?: string
+          prize_book_id: string
+        }
+        Update: {
+          accepted_rules?: string
+          created_at?: string
+          email?: string
+          id?: string
+          prize_book_id?: string
+        }
+        Relationships: []
+      }
+      giveaway_settings: {
+        Row: {
+          closes_at: string | null
+          id: number
+          is_open: boolean
+          prize_book_id: string
+          rules: string
+        }
+        ComputedFields: never
+        Insert: {
+          closes_at?: string | null
+          id?: number
+          is_open?: boolean
+          prize_book_id?: string
+          rules?: string
+        }
+        Update: {
+          closes_at?: string | null
+          id?: number
+          is_open?: boolean
+          prize_book_id?: string
+          rules?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           created_at: string
@@ -402,6 +452,15 @@ export type Database = {
       }
       plan_monthly_credits: { Args: { _price_id: string }; Returns: number }
       spend_credits: { Args: { _book_id: string }; Returns: Json }
+      submit_giveaway_entry: {
+        Args: {
+          _closes_at: string
+          _email: string
+          _prize_book_id: string
+          _rules: string
+        }
+        Returns: undefined
+      }
       trial_credits: { Args: Record<PropertyKey, never>; Returns: number }
     }
     Enums: {
