@@ -4,4 +4,5 @@
 - [x] Let Norman choose a different book and start the next round, preserving prior winners.
 - [x] Test concurrency, duplicate emails, winner positions, round resets, access protection, deployed closed handler, and desktop/phone pages.
 - [x] Confirm shipping eligibility: winning books ship worldwide; rules text updated.
-- [ ] Open the first round once Norman gives the go-ahead; verify a real saved entry and signed-in owner management.
+- [x] Open the first round with Norman’s approval and verify the public entry form is enabled.
+- [ ] Verify a real saved entry and signed-in owner management when a real entrant and owner session are available; do not consume a winning position with a test email.
