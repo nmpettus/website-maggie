@@ -288,7 +288,7 @@
 .cinema-heading { position: absolute; top: 8%; left: 8%; right: 8%; z-index: 2; text-align: center; pointer-events: none; }
 .cinema-heading h2 { font-size: clamp(26px, 3.5vw, 62px); line-height: 1.15; margin: 12px 0; text-shadow: 0 3px 18px hsl(var(--cinema)); }
 .cinema-heading p { font-size: clamp(13px, 1.3vw, 18px); opacity: .8; }
-.cinema-kicker { font-size: 11px; font-weight: 800; letter-spacing: .3em; color: hsl(var(--cinema-glow)); }
+.cinema-kicker { display: block; font-family: var(--font-display); font-size: clamp(26px, 4vw, 56px); line-height: 1.1; font-weight: 800; letter-spacing: .06em; color: hsl(var(--cinema-glow)); }
 .opening-controls { position: absolute; top: 12px; right: 24px; display: flex; gap: 8px; z-index: 3; }
 .opening-controls-cinema { top: 24px; right: 24px; }
 .cinema-start { position: absolute; bottom: 8%; left: 12px; right: 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; z-index: 3; }

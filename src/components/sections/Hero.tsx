@@ -75,7 +75,7 @@ export default function Hero() {
    <img src={assetUrl(meadow.url)} className="absolute inset-0 h-full w-full object-cover" alt="" loading="eager" />
    <div className="relative z-10 container px-5 pt-28 md:pt-32 text-center">
     <p className="storybook-eyebrow flex items-center justify-center gap-2"><Heart className="h-4 w-4" /> Little stories. Lifelong wonder.</p>
-    <h1 className="text-4xl md:text-6xl font-display mt-3 md:mt-4">Books by <span className="italic text-secondary">Maggie</span></h1>
+    <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.05] font-display mt-3 md:mt-4">Books by <span className="italic text-secondary">Maggie</span></h1>
     <p className="text-lg md:text-2xl font-display mt-3 md:mt-4">Big Bible adventures, through little puppy eyes.</p>
     <p className="max-w-xl mx-auto text-muted-foreground text-base md:text-lg mt-3">Open a book. Meet a friend. Discover God's love.<br className="hidden sm:block" /> Faith-filled stories to share with the little hearts you love.</p>
     <div className="flex flex-wrap justify-center gap-3 mt-4 md:mt-6"><Button variant="storybook" size="lg" asChild><Link to="/books"><BookOpen />Explore the Books<ArrowRight /></Link></Button><Button variant="paper" size="lg" asChild><Link to="/online-library">Read Free Stories<ArrowRight /></Link></Button></div>
