@@ -65,11 +65,6 @@ export default function Hero() {
  },[restart]);
  useEffect(()=>()=>{soundWanted.current=false;audio.current?.pause();},[]);
  const cinematic=!reduced&&supported&&!finished;
- useEffect(()=>{
-  if(!cinematic)return;
-  const previous=document.body.style.overflow;document.body.style.overflow='hidden';
-  return ()=>{document.body.style.overflow=previous;};
- },[cinematic]);
  return <section id="home" className="storybook-hero relative overflow-hidden">
    <audio ref={audio} src={assetUrl(music.url)} preload="auto" data-testid="storybook-audio" onEnded={()=>{soundWanted.current=false;setMusicOn(false);}} onError={()=>{setMusicOn(false);setSoundError(true);}} />
    <img src={assetUrl(meadow.url)} className="absolute inset-0 h-full w-full object-cover" alt="" loading="eager" />

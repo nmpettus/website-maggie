@@ -282,7 +282,7 @@
 @media(max-width:640px){ .storybook-scene {height:300px;} .storybook-fallback {padding:25px 20px 30px;} .fallback-covers {gap:8px;} .fallback-maggie {height:85px;} }
 @media(prefers-reduced-motion:reduce){ *, *::before, *::after {animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;} }
 
-.storybook-cinema { position: fixed; inset: 0; width: 100%; height: 100dvh; max-width: none; z-index: 100; margin: 0; background: radial-gradient(ellipse at 50% 65%, hsl(var(--secondary) / .6), hsl(var(--cinema)) 72%), hsl(var(--cinema)); color: hsl(var(--cinema-foreground)); isolation: isolate; }
+.storybook-cinema { position: relative; width: 100%; height: min(78vh, 820px); max-width: none; z-index: 20; margin: 0 auto; border-radius: 28px; overflow: hidden; background: radial-gradient(ellipse at 50% 60%, hsl(var(--secondary) / .25), hsl(var(--cinema) / .45) 75%); backdrop-filter: blur(1.5px); color: hsl(var(--cinema-foreground)); isolation: isolate; }
 .storybook-cinema canvas { position: relative; z-index: 1; touch-action: none; }
 .cinema-halo { position: absolute; width: 65vw; height: 40vh; bottom: 18%; left: 18%; border-radius: 50%; background: hsl(var(--cinema-glow) / .13); filter: blur(65px); pointer-events: none; }
 .cinema-heading { position: absolute; top: 8%; left: 8%; right: 8%; z-index: 2; text-align: center; pointer-events: none; }
@@ -297,4 +297,4 @@
 .cinema-start p { font-size: 11px; opacity: .7; letter-spacing: .06em; }
 .cinema-footer { position: absolute; z-index: 2; bottom: 5%; left: 0; right: 0; display: flex; gap: 9px; justify-content: center; align-items: center; font-size: 12px; letter-spacing: .08em; color: hsl(var(--cinema-glow)); pointer-events: none; }
 .opening-sound-error { position: absolute; bottom: 12%; left: 10%; right: 10%; z-index: 4; text-align: center; padding: 10px; background: hsl(var(--background)); color: hsl(var(--foreground)); border-radius: 10px; font-size: 13px; }
-@media(max-width:640px) { .storybook-cinema { height: 100dvh; } .cinema-heading { top: 15%; left: 5%; right: 5%; } .opening-controls { right: 12px; } .opening-controls-cinema { top: 16px; right: 12px; } .cinema-start { bottom: 9%; } }
+@media(max-width:640px) { .storybook-cinema { height: 70vh; border-radius: 18px; } .cinema-heading { top: 15%; left: 5%; right: 5%; } .opening-controls { right: 12px; } .opening-controls-cinema { top: 16px; right: 12px; } .cinema-start { bottom: 9%; } }
