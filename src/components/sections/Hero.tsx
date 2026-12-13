@@ -68,7 +68,7 @@ export default function Hero() {
  return <section id="home" className="storybook-hero relative overflow-hidden">
    <audio ref={audio} src={assetUrl(music.url)} preload="auto" data-testid="storybook-audio" onEnded={()=>{soundWanted.current=false;setMusicOn(false);}} onError={()=>{setMusicOn(false);setSoundError(true);}} />
    <img src={assetUrl(meadow.url)} className="absolute inset-0 h-full w-full object-cover" alt="" loading="eager" />
-   <div className="relative z-10 container px-5 pt-28 md:pt-32 text-center">
+   <div className="relative z-30 container px-5 pt-28 md:pt-32 text-center">
     <p className="storybook-eyebrow flex items-center justify-center gap-2"><Heart className="h-4 w-4" /> Little stories. Lifelong wonder.</p>
     <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.05] font-display mt-3 md:mt-4">Books by <span className="italic text-secondary">Maggie</span></h1>
     <p className="text-lg md:text-2xl font-display mt-3 md:mt-4">Big Bible adventures, through little puppy eyes.</p>
@@ -76,7 +76,7 @@ export default function Hero() {
     <div className="flex flex-wrap justify-center gap-3 mt-4 md:mt-6"><Button variant="storybook" size="lg" asChild><Link to="/books"><BookOpen />Explore the Books<ArrowRight /></Link></Button><Button variant="paper" size="lg" asChild><Link to="/online-library">Read Free Stories<ArrowRight /></Link></Button></div>
    </div>
    <div className={`storybook-scene relative ${cinematic?'storybook-cinema':''}`} data-testid="storybook-stage" data-scene-ready={ready || reduced || !supported ? 'true':undefined} data-opening={cinematic?(started?'playing':'waiting'):'finished'} aria-label={cinematic?'Storybook opening':'Maggie’s enchanted storybook'}>
-    {cinematic&&<><div className="cinema-halo" /><div className="cinema-heading"><span className="cinema-kicker">BOOKS BY MAGGIE</span><h2 className="font-display">{started?phase:'Let a little wonder in.'}</h2><p>{started?'Real stories. Little heroes. Big adventures.':'An enchanted storybook is waiting to open.'}</p></div></>}
+    {cinematic&&<><div className="cinema-halo" /><div className="cinema-heading"><h2 className="font-display">{started?phase:'Let a little wonder in.'}</h2><p>{started?'Real stories. Little heroes. Big adventures.':'An enchanted storybook is waiting to open.'}</p></div></>}
     <div className={`opening-controls ${cinematic?'opening-controls-cinema':''}`}>
       {(started||!cinematic)&&<Button variant="paper" size="sm" onClick={toggleMusic} aria-label={musicOn?'Turn music off':'Turn music on'}>{musicOn?<Volume2 />:<VolumeX />}{musicOn?'Music playing':'Play music'}</Button>}
       {!reduced&&supported&&<Button variant="paper" size="sm" onClick={()=>{if(finished){restart();}else complete();}} aria-label={finished?'Replay opening':'Skip opening'}>{finished?<RotateCcw />:<SkipForward />}{finished?'Replay the magic':'Skip opening'}</Button>}
