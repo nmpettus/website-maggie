@@ -1,3 +1,6 @@
+/** @jsxRuntime classic */
+/** @jsx sceneElement */
+import { sceneElement } from './sceneElement';
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Float, Lightformer, Sparkles, Stars, useTexture } from '@react-three/drei';
