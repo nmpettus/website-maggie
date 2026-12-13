@@ -11,11 +11,11 @@ export const characters = [
   { name: 'Artie', image: assetUrl(artie.url), to: '/artie', role: 'A very clever robot friend.', description: 'The AI robot who joins Maggie and Riley in their talking and thinking adventures.' },
 ];
 export const gameLinks = [
-  { name: "Pilgrim's Progress", href: 'https://booksbymaggie.com/pilgrim', Icon: Compass, description: 'Journey with Maggie and Matteo toward the Celestial City.', limited: true, image: assetUrl(matteo.url) },
-  { name: 'Wonderland', href: 'https://booksbymaggie.com/wonderland', Icon: Wand2, description: 'Step through the looking glass with Maggie and Matteo.', image: assetUrl(maggie.url) },
-  { name: 'Princess and the Goblin', href: 'https://booksbymaggie.com/princess', Icon: Crown, description: "Join Maggie's brave new adventure.", image: assetUrl(maggie.url) },
-  { name: "Maggie's Sacred Labyrinth", href: 'https://maggie-s-sacred-labyrinth.ai.studio', Icon: Waypoints, description: 'Explore Biblical mazes, treasures and hidden secrets with 3D Maggie.', image: assetUrl(maggie.url) },
-  { name: 'Word Meadow', href: 'https://booksbymaggie.com/word', Icon: Sprout, description: 'A new word adventure in the meadow.', image: assetUrl(riley.url) },
+  { name: "Pilgrim's Progress", href: 'https://booksbymaggie.com/pilgrim', screenshot: './images/pilgrim/Image_3.webp', Icon: Compass, description: 'Journey with Maggie and Matteo toward the Celestial City.', limited: true, image: assetUrl(matteo.url) },
+  { name: 'Wonderland', href: 'https://booksbymaggie.com/wonderland', screenshot: './images/games/wonderland.webp', Icon: Wand2, description: 'Step through the looking glass with Maggie and Matteo.', image: assetUrl(maggie.url) },
+  { name: 'Princess and the Goblin', href: 'https://booksbymaggie.com/princess', screenshot: './images/games/princess.webp', Icon: Crown, description: "Join Maggie's brave new adventure.", image: assetUrl(maggie.url) },
+  { name: "Maggie's Sacred Labyrinth", href: 'https://maggie-s-sacred-labyrinth.ai.studio', screenshot: './images/games/labyrinth.webp', Icon: Waypoints, description: 'Explore Biblical mazes, treasures and hidden secrets with 3D Maggie.', image: assetUrl(maggie.url) },
+  { name: 'Word Meadow', href: 'https://booksbymaggie.com/word', screenshot: './images/games/word.webp', Icon: Sprout, description: 'A new word adventure in the meadow.', image: assetUrl(riley.url) },
 ];
 export const bookRoutes: Record<string, string> = {
   creation:'/books/creation', noah:'/books/noahs-ark', jonah:'/books/jonah', 'gods-love':'/books/gods-love',
