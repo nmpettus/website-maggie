@@ -14,3 +14,4 @@
 - Use the `sceneElement` classic JSX factory in Three scene modules to strip preview DOM metadata before R3F interprets dashed keys as nested Three properties; preserve actual Three dashed props.
 - Giveaways use a public no-private-data edge handler and a service-only atomic insert routine; admins manage settings and read entries through RLS, keeping emails private and stale or closed entries rejected.
 - Number giveaway entries under a settings-row lock with per-round email and position uniqueness; preserve history and require an admin-selected different prize after twenty entries before starting the next round.
+- Keep the home giveaway cloud within the title layer and use an in-flow placement on smaller screens so it never blocks the scene controls.

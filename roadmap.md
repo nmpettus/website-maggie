@@ -1,3 +1,6 @@
+# Green giveaway cloud
+- [x] Add the green giveaway cloud near the home title; desktop/phone navigation, keyboard focus, and animation controls checked.
+
 # Twenty-signup book giveaway
 - [x] Number unique signups per round; select positions 1, 10, and 20 and close at 20.
 - [x] Replace the date deadline with entry progress and numbered-winner rules.

@@ -1,6 +1,6 @@
 import { Component, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, BookOpen, Heart, RotateCcw, SkipForward, Volume2, VolumeX, Sparkles } from 'lucide-react';
+import { ArrowRight, BookOpen, Gift, Heart, RotateCcw, SkipForward, Volume2, VolumeX, Sparkles } from 'lucide-react';
 import music from '@/assets/storybook_overture.mp3.asset.json';
 import { Button } from '@/components/ui/button';
 import meadow from '@/assets/storybook-meadow.webp.asset.json';
@@ -70,7 +70,13 @@ export default function Hero() {
    <img src={assetUrl(meadow.url)} className="absolute inset-0 h-full w-full object-cover" alt="" loading="eager" />
    <div className="relative z-30 container px-5 pt-28 md:pt-32 text-center">
     <p className="storybook-eyebrow flex items-center justify-center gap-2"><Heart className="h-4 w-4" /> Little stories. Lifelong wonder.</p>
-    <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.05] font-display mt-3 md:mt-4">Books by <span className="italic text-secondary">Maggie</span></h1>
+    <div className="hero-title-giveaway mt-3 md:mt-4">
+     <h1 className="text-[clamp(3.5rem,8vw,6.5rem)] leading-[1.05] font-display">Books by <span className="italic text-secondary">Maggie</span></h1>
+     <Link to="/giveaway" className="hero-giveaway-cloud">
+      <svg viewBox="0 0 240 140" aria-hidden="true" focusable="false" className="hero-giveaway-cloud-shape"><path d="M45 126C23 126 8 110 8 90C8 72 21 58 38 55C37 33 54 17 75 17C88 17 99 22 106 32C115 13 134 5 153 10C172 14 184 29 185 47C209 44 232 62 232 86C232 110 215 126 191 126Z" /></svg>
+      <span className="hero-giveaway-cloud-label"><Gift className="h-6 w-6" aria-hidden="true" /><span>Win a Maggie<br />Book!</span><ArrowRight className="h-4 w-4" aria-hidden="true" /></span>
+     </Link>
+    </div>
     <p className="text-lg md:text-2xl font-display mt-3 md:mt-4">Big Bible adventures, through little puppy eyes.</p>
     <p className="max-w-xl mx-auto text-muted-foreground text-base md:text-lg mt-3">Open a book. Meet a friend. Discover God's love.<br className="hidden sm:block" /> Faith-filled stories to share with the little hearts you love.</p>
     <div className="flex flex-wrap justify-center gap-3 mt-4 md:mt-6"><Button variant="storybook" size="lg" asChild><Link to="/books"><BookOpen />Explore the Books<ArrowRight /></Link></Button><Button variant="paper" size="lg" asChild><Link to="/online-library">Read Free Stories<ArrowRight /></Link></Button></div>
