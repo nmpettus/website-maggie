@@ -41,10 +41,20 @@ export default function Giveaway() {
           {prize ? <><img src={prize.coverImage} alt={`${prize.title} book cover`} className="max-h-80 max-w-full object-contain rounded-lg shadow-xl" /><h2 className="text-2xl mt-6">{prize.title}</h2></> : <><BookOpen className="h-24 w-24 text-secondary mb-6" strokeWidth={1.3} /><h2 className="text-3xl">Win a Maggie book</h2><p className="text-lg mt-4 text-muted-foreground">A story to discover, enjoy, and share together.</p></>}
           <Link to="/books" className="inline-flex gap-2 items-center mt-8 text-secondary font-bold">Explore Maggie’s bookshelf <ArrowRight className="h-4 w-4" /></Link>
         </div>
-        <div className="rounded-3xl border border-border bg-card p-8 md:p-10 shadow-sm">
+        <div className="order-first lg:order-none rounded-3xl border border-border bg-card p-6 md:p-10 shadow-sm">
           <h2 className="text-3xl mb-4">Your next story could be a gift.</h2>
           {settings.isPending ? <p role="status">Loading giveaway details…</p> : settings.isError ? <div role="alert"><p>{settings.error.message}</p><Button variant="paper" onClick={() => settings.refetch()} className="mt-4">Try again</Button></div> : <>
-            <p className="font-bold text-secondary mb-6" role="status">{open ? 'Entries are open!' : (campaign?.entry_count ?? 0) >= 20 ? 'This round is full. A new book is coming next!' : 'The next giveaway is coming soon.'}</p>
+            <p className="font-bold text-secondary mb-6" role="status">{open ? 'Entries are open! Enter your email below.' : (campaign?.entry_count ?? 0) >= 20 ? 'This round is full. A new book is coming next!' : 'The next giveaway is coming soon.'}</p>
+            {!open && <p className="text-muted-foreground mb-6">{(campaign?.entry_count ?? 0) >= 20 ? 'Entries are paused while Norman selects the next prize. Each new round starts at signup one.' : 'Entries open soon. Winning books ship worldwide.'}</p>}
+            {enter.isSuccess ? <div role="status" className="rounded-xl bg-secondary/10 p-6 mb-8"><CheckCircle2 className="h-9 w-9 text-secondary mb-3" /><h3 className="text-2xl mb-2">Your entry is saved!</h3><p>Thank you for joining Maggie’s book giveaway. Your email lets Norman contact you about the giveaway.</p></div> : <form className="rounded-2xl border-2 border-secondary bg-secondary/10 p-5 md:p-6 mb-8" onSubmit={event => { event.preventDefault(); setFormError(''); const result = giveawayEntrySchema.safeParse({ email, consent }); if (!result.success) { setFormError(result.error.issues[0].message); return; } enter.mutate(); }}>
+              <label htmlFor="giveaway-email" className="block font-bold text-xl mb-2">Your email address</label>
+              <Input id="giveaway-email" type="email" autoComplete="email" maxLength={254} required value={email} onChange={event => setEmail(event.target.value)} placeholder="you@example.com" disabled={!open || enter.isPending} className="h-14 border-2 border-foreground/60 bg-background text-lg md:text-lg placeholder:text-muted-foreground" aria-describedby="giveaway-privacy giveaway-error" />
+              <div hidden aria-hidden="true"><label htmlFor="giveaway-website">Leave this blank</label><input id="giveaway-website" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)} /></div>
+              <label className="flex items-start gap-3 my-5 leading-relaxed"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} disabled={!open || enter.isPending} className="mt-1 h-5 w-5 accent-[hsl(var(--secondary))] shrink-0" /><span>I have read the giveaway rules below and confirm I am eligible to enter.</span></label>
+              <p id="giveaway-error" role="alert" className="text-destructive mb-4">{formError || (enter.isError ? enter.error.message : '')}</p>
+              <Button type="submit" variant="storybook" size="lg" className="w-full" disabled={!open || enter.isPending}><Gift className="h-5 w-5" />{enter.isPending ? 'Saving your entry…' : 'Enter to win'}</Button>
+              <p id="giveaway-privacy" className="text-sm text-muted-foreground mt-5 leading-relaxed">Your email is used for this giveaway, not automatically added to the newsletter. Please don’t enter a child’s email. <Link to="/privacy-policy" className="underline text-secondary">Privacy policy</Link></p>
+            </form>}
             <div className="rounded-xl border border-primary/25 bg-primary/10 p-5 mb-6">
               <h3 className="text-xl mb-2">Be signup 1, 10, or 20 to win!</h3>
               <p className="leading-relaxed">The first, tenth, and twentieth unique email signups each win this book. Entries close after twenty signups, then Norman chooses a different book for the next round.</p>
@@ -52,16 +62,6 @@ export default function Giveaway() {
               <progress value={campaign?.entry_count ?? 0} max={20} aria-label="Giveaway signup progress" className="w-full mt-3 accent-[hsl(var(--secondary))]" />
             </div>
             {campaign?.rules && <div className="bg-muted/50 rounded-xl p-5 mb-6"><h3 className="text-xl mb-3">Giveaway rules</h3><p className="whitespace-pre-wrap text-foreground leading-relaxed">{campaign.rules}</p></div>}
-            {!open && <p className="text-muted-foreground mb-6">{(campaign?.entry_count ?? 0) >= 20 ? 'Entries are paused while Norman selects the next prize. Each new round starts at signup one.' : 'Entries open soon. Winning books ship worldwide.'}</p>}
-            {enter.isSuccess ? <div role="status" className="rounded-xl bg-secondary/10 p-6"><CheckCircle2 className="h-9 w-9 text-secondary mb-3" /><h3 className="text-2xl mb-2">Your entry is saved!</h3><p>Thank you for joining Maggie’s book giveaway. Your email lets Norman contact you about the giveaway.</p></div> : <form onSubmit={event => { event.preventDefault(); setFormError(''); const result = giveawayEntrySchema.safeParse({ email, consent }); if (!result.success) { setFormError(result.error.issues[0].message); return; } enter.mutate(); }}>
-              <label htmlFor="giveaway-email" className="block font-bold text-lg mb-2">Email address</label>
-              <Input id="giveaway-email" type="email" autoComplete="email" maxLength={254} required value={email} onChange={event => setEmail(event.target.value)} disabled={!open || enter.isPending} className="h-12 text-lg" aria-describedby="giveaway-privacy giveaway-error" />
-              <div hidden aria-hidden="true"><label htmlFor="giveaway-website">Leave this blank</label><input id="giveaway-website" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)} /></div>
-              <label className="flex items-start gap-3 my-5 leading-relaxed"><input type="checkbox" checked={consent} onChange={event => setConsent(event.target.checked)} disabled={!open || enter.isPending} className="mt-1 h-5 w-5 accent-[hsl(var(--secondary))] shrink-0" /><span>I have read the giveaway rules and confirm I am eligible to enter.</span></label>
-              <p id="giveaway-error" role="alert" className="text-destructive mb-4">{formError || (enter.isError ? enter.error.message : '')}</p>
-              <Button type="submit" variant="storybook" size="lg" className="w-full" disabled={!open || enter.isPending}><Gift className="h-5 w-5" />{enter.isPending ? 'Saving your entry…' : 'Enter to win'}</Button>
-              <p id="giveaway-privacy" className="text-sm text-muted-foreground mt-5 leading-relaxed">Your email is used for this giveaway, not automatically added to the newsletter. Please don’t enter a child’s email. <Link to="/privacy-policy" className="underline text-secondary">Privacy policy</Link></p>
-            </form>}
           </>}
           <Link to="/admin/giveaway" className="inline-block mt-6 text-sm text-muted-foreground underline">Giveaway owner sign-in</Link>
         </div>

@@ -34,3 +34,17 @@ describe('giveaway entries', () => {
     expect(giveawayIsOpen({ prize_book_id: 'creation', rules: 'Next round rules.', is_open: true, round_number: 2, entry_count: 0 })).toBe(true);
   });
 });
+import { giveawayEntriesCsv } from './giveaway';
+describe('giveaway entry list download', () => {
+  it('lists who signed up, when, and marks winners', () => {
+    const csv = giveawayEntriesCsv([
+      { round_number: 1, entry_number: 1, email: 'a@example.com', created_at: '2026-12-23T19:00:00Z', prize_book_id: 'gods-love', is_winner: true },
+      { round_number: 1, entry_number: 2, email: '=evil@example.com', created_at: '2026-12-23T20:00:00Z', prize_book_id: 'gods-love', is_winner: false },
+    ], () => "God's Love");
+    const rows = csv.split('\r\n');
+    expect(rows).toHaveLength(3);
+    expect(rows[1]).toBe('"1","1","a@example.com","2026-12-23T19:00:00Z","God\'s Love","Yes"');
+    expect(rows[2]).toContain('"\'=evil@example.com"');
+    expect(rows[2].endsWith('"No"')).toBe(true);
+  });
+});

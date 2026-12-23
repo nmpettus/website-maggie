@@ -7,7 +7,19 @@ import { Textarea } from '@/components/ui/textarea';
 import { useAuth } from '@/hooks/useAuth';
 import { supabase } from '@/integrations/supabase/client';
 import { booksData } from '@/data/bookReviews';
-import { GiveawaySettings, giveawaySettingsSchema, canStartNextGiveaway, giveawayWinner } from '@/lib/giveaway';
+import { Download } from 'lucide-react';
+import { GiveawaySettings, giveawaySettingsSchema, canStartNextGiveaway, giveawayEntriesCsv, GiveawayEntryRow } from '@/lib/giveaway';
+
+const bookTitle = (id: string) => booksData.find(book => book.id === id)?.title ?? id;
+const formatWhen = (value: string) => new Date(value).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' });
+function downloadEntries(rows: GiveawayEntryRow[]) {
+  const blob = new Blob(['\uFEFF' + giveawayEntriesCsv(rows, bookTitle)], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url; link.download = 'maggie-giveaway-entries.csv';
+  document.body.appendChild(link); link.click(); link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 30000);
+}
 
 function SettingsEditor({ initial }: { initial: GiveawaySettings }) {
   const client = useQueryClient();
@@ -59,7 +71,7 @@ export default function AdminGiveaway() {
     return data;
   } });
   const entries = useQuery({ queryKey: ['giveaway-entries', user?.id], enabled: access.data === true, queryFn: async () => {
-    const { data, error } = await supabase.from('giveaway_round_entries').select('id,email,created_at,prize_book_id,round_number,entry_number,is_winner').order('round_number', { ascending: false }).order('entry_number', { ascending: true });
+    const { data, error } = await supabase.from('giveaway_round_entries').select('id,email,created_at,prize_book_id,round_number,entry_number,is_winner').order('round_number', { ascending: false }).order('entry_number', { ascending: true }).range(0, 999);
     if (error) throw new Error('Entries could not load.');
     return data;
   } });
@@ -69,7 +81,11 @@ export default function AdminGiveaway() {
       {settings.isPending ? <p role="status">Loading settings…</p> : settings.isError ? <p role="alert">{settings.error.message}</p> : <SettingsEditor key={`${settings.data.round_number}-${settings.data.entry_count}-${settings.data.is_open}`} initial={settings.data} />}
       <div className="mt-10 rounded-2xl border bg-card p-6"><div className="flex items-center justify-between gap-4 mb-4"><h2 className="text-2xl">Giveaway entries</h2><Button variant="paper" onClick={() => { entries.refetch(); settings.refetch(); }}>Refresh entries</Button></div>
         <p className="text-muted-foreground mb-4">Entries are stored privately in Lovable Cloud. This giveaway does not send automatic notification emails or add entrants to the newsletter.</p>
-        {entries.isPending ? <p role="status">Loading entries…</p> : entries.isError ? <p role="alert">{entries.error.message}</p> : <><p className="font-bold mb-4">{entries.data.length} {entries.data.length === 1 ? 'entry' : 'entries'} across all rounds</p>{entries.data.length === 0 ? <p>No entries yet.</p> : <ul className="divide-y divide-border">{entries.data.map(entry => <li key={entry.id} className="py-4"><p className="font-bold text-secondary">Round {entry.round_number} · Signup #{entry.entry_number}{giveawayWinner(entry.entry_number) && entry.is_winner ? ' · Winner!' : ''}</p><p className="font-semibold break-all">{entry.email}</p><p className="text-sm text-muted-foreground">{booksData.find(book => book.id === entry.prize_book_id)?.title ?? entry.prize_book_id} · {new Date(entry.created_at).toLocaleString()}</p></li>)}</ul>}</>}
+        {entries.isPending ? <p role="status">Loading entries…</p> : entries.isError ? <p role="alert">{entries.error.message}</p> : <><p className="font-bold mb-4">{entries.data.length} {entries.data.length === 1 ? 'entry' : 'entries'} across all rounds</p>{entries.data.length === 0 ? <p>No entries yet.</p> : <>
+          <div className="rounded-xl border-2 border-secondary bg-secondary/10 p-5 mb-6"><h3 className="text-xl mb-3">Winners to send a book</h3>{entries.data.some(entry => entry.is_winner) ? <ul className="space-y-2">{entries.data.filter(entry => entry.is_winner).map(entry => <li key={entry.id}><span className="font-bold break-all">{entry.email}</span> — Round {entry.round_number}, signup #{entry.entry_number}, wins {bookTitle(entry.prize_book_id)} (signed up {formatWhen(entry.created_at)})</li>)}</ul> : <p>No winners yet.</p>}</div>
+          <Button variant="paper" className="mb-4" onClick={() => downloadEntries(entries.data)}><Download className="h-4 w-4" /> Download the list (spreadsheet file)</Button>
+          <div className="overflow-x-auto"><table className="w-full text-left"><thead><tr className="border-b border-border"><th className="py-2 pr-4">Round</th><th className="py-2 pr-4">Signup #</th><th className="py-2 pr-4">Email</th><th className="py-2 pr-4">Signed up</th><th className="py-2 pr-4">Prize book</th><th className="py-2">Winner</th></tr></thead><tbody>{entries.data.map(entry => <tr key={entry.id} className={`border-b border-border ${entry.is_winner ? 'bg-secondary/10 font-bold' : ''}`}><td className="py-3 pr-4">{entry.round_number}</td><td className="py-3 pr-4">{entry.entry_number}</td><td className="py-3 pr-4 break-all">{entry.email}</td><td className="py-3 pr-4 whitespace-nowrap">{formatWhen(entry.created_at)}</td><td className="py-3 pr-4">{bookTitle(entry.prize_book_id)}</td><td className="py-3">{entry.is_winner ? 'Winner!' : ''}</td></tr>)}</tbody></table></div>
+        </>}</>}
       </div>
     </>}
   </section></PageFrame>;
