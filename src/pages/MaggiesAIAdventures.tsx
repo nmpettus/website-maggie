@@ -1,6 +1,6 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Sparkles, Mail, Clock, BookOpen, Heart } from "lucide-react";
+import { ArrowLeft, Sparkles, Mail, BookOpen, Heart } from "lucide-react";
 import artieImg from "@/assets/artie.png";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,33 +11,6 @@ import { useSEO } from "@/hooks/useSEO";
 const MaggiesAIAdventures = () => {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [timeSince, setTimeSince] = useState({
-    days: 0,
-    hours: 0,
-    minutes: 0,
-    seconds: 0
-  });
-
-  // Launch date
-  const launchDate = new Date("2026-02-23T11:00:00");
-
-  useEffect(() => {
-    const timer = setInterval(() => {
-      const now = new Date().getTime();
-      const distance = now - launchDate.getTime();
-
-      if (distance > 0) {
-        setTimeSince({
-          days: Math.floor(distance / (1000 * 60 * 60 * 24)),
-          hours: Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)),
-          minutes: Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)),
-          seconds: Math.floor((distance % (1000 * 60)) / 1000)
-        });
-      }
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -68,13 +41,6 @@ const MaggiesAIAdventures = () => {
     }
   };
 
-  const CountdownBox = ({ value, label }: { value: number; label: string }) => (
-    <div className="flex flex-col items-center bg-card/80 backdrop-blur-sm rounded-2xl p-4 md:p-6 shadow-lg border-2 border-primary/20">
-      <span className="text-3xl md:text-5xl font-display font-bold text-primary">{value}</span>
-      <span className="text-sm md:text-base text-muted-foreground font-medium">{label}</span>
-    </div>
-  );
-
   return (
     <div className="min-h-screen bg-gradient-to-br from-primary/10 via-background to-accent/10">
       {/* Floating elements */}
@@ -104,17 +70,8 @@ const MaggiesAIAdventures = () => {
 
           {/* Main headline */}
           <h1 className="text-3xl md:text-5xl font-display font-bold text-center text-foreground mb-4">
-            Maggie's Newest Adventure Launched{" "}
-            <span className="text-primary">{timeSince.days} Days Ago!</span>
+            AI Adventures with Maggie
           </h1>
-
-          {/* Count-up timer */}
-          <div className="grid grid-cols-4 gap-3 md:gap-6 max-w-lg mx-auto mb-12">
-            <CountdownBox value={timeSince.days} label="Days" />
-            <CountdownBox value={timeSince.hours} label="Hours" />
-            <CountdownBox value={timeSince.minutes} label="Mins" />
-            <CountdownBox value={timeSince.seconds} label="Secs" />
-          </div>
 
           {/* Book cover - full spread with front and back */}
           <div className="mb-12">
